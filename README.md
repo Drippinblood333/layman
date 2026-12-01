@@ -8,6 +8,8 @@ Preview plans offline; execution needs ChatGPT sign-in, while separate API routi
 
 [中文说明](README.zh-CN.md) · [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Product direction](docs/PRODUCT_DIRECTION_2026-08-12.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release status](docs/V3_RELEASE_CHECKLIST.md)
 
+[Six-month product roadmap (中文, Dec 2026–May 2027)](docs/ROADMAP_2026-12_2027-05.md)
+
 ![Layman illustrated walkthrough](docs/assets/layman-demo.gif)
 
 ## One outcome, four entry points
