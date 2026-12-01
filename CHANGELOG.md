@@ -2,6 +2,7 @@
 
 ## 1.0.0 - Unreleased
 
+- Added a December first-use observation kit with an offline todo example, an anonymous record template and an observer runbook.
 - Added opt-in reversible repeated-line encoding for automatic Responses tool outputs and `layman compact-output`; preserve call IDs, all diagnostics and raw safety classification, with byte-only offline measurements rather than unproven task-token claims.
 - Added an invited-user acceptance protocol covering installation, paired task outcomes, intervention/time/token accounting and privacy-preserving quality review; actual participant testing remains pending.
 - Made cross-platform release assembly a read-only ordinary-CI gate, keeping publication separately tag-guarded; standardized lock-file and bundled license-notice line endings without bypassing integrity checks.
