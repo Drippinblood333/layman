@@ -392,7 +392,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "plan":
             plan = create_task_plan(_input_task(clipboard=args.clipboard), args.cwd)
-            print(_brief_plan(plan, clipboard=args.clipboard) if args.brief else json.dumps(plan, indent=2, ensure_ascii=False))
+            if args.brief:
+                print(_brief_plan(plan, clipboard=args.clipboard))
+            else:
+                output = {}
+                for key, value in plan.items():
+                    output[key] = value
+                    if key == "workspace":
+                        output["next_command"] = _brief_run_command(value, clipboard=args.clipboard)
+                print(json.dumps(output, indent=2, ensure_ascii=False))
             return 0
         if args.command == "run":
             result = run_plus_task(
