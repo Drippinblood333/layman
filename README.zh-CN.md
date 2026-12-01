@@ -6,6 +6,8 @@ Layman 是 Codex 的任务助手：给出下一步建议，按规则选模型，
 
 计划可离线预览；执行需要 ChatGPT 登录，独立 API 路由另需 API key。退出成功不等于结果正确，仍需检查验证证据。默认流程的 token 收益尚未证明，仍属实验性能力。
 
+[半年路线图（2026 年 12 月至 2027 年 5 月）](docs/ROADMAP_2026-12_2027-05.md)
+
 ![Layman 产品流程演示](docs/assets/layman-demo.gif)
 
 ## 四个入口，一个结果
