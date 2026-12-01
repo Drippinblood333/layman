@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import subprocess
 import sys
 from io import BytesIO, StringIO, TextIOWrapper
@@ -268,8 +269,8 @@ def test_brief_plan_retains_actionable_guidance_without_execution(monkeypatch, t
     assert f"tool-call budget: {plan['route']['tool_call_budget']}" in output
 
 
-@pytest.mark.parametrize("explicit_target", [False, True])
-def test_brief_plan_exposes_resolved_workspace_before_next_steps(monkeypatch, tmp_path, capsys, explicit_target):
+@pytest.mark.parametrize("explicit_target,clipboard", [(False, False), (True, False), (True, True)])
+def test_brief_plan_exposes_resolved_workspace_before_next_steps(monkeypatch, tmp_path, capsys, explicit_target, clipboard):
     target = tmp_path / "中文项目 space"
     target.mkdir()
     monkeypatch.chdir(tmp_path if explicit_target else target)
@@ -277,13 +278,34 @@ def test_brief_plan_exposes_resolved_workspace_before_next_steps(monkeypatch, tm
     monkeypatch.setattr(cli, "_input_task", lambda **kwargs: private_task)
     monkeypatch.setattr(cli, "run_plus_task", lambda *a, **k: pytest.fail("Preview must not execute"))
     args = ["plan", "--brief"] + (["--cwd", target.name] if explicit_target else [])
+    if clipboard:
+        args.append("--clipboard")
     assert cli.main(args) == 0
     output = capsys.readouterr().out
-    workspace_line = f"Workspace: {target.resolve()}"
-    assert workspace_line in output
-    assert output.index(workspace_line) < output.index("Next:")
+    workspace, next_command = output.splitlines()[1:3]
+    clipboard_flag = " --clipboard" if clipboard else ""
+    assert workspace == f"Workspace: {target.resolve()}"
+    assert next_command == f"layman run --cwd '{target.resolve()}'{clipboard_flag}"
+    assert output.index(next_command) < output.index("Next:")
+    if os.name != "nt":
+        args = cli.build_parser().parse_args(shlex.split(next_command)[1:])
+        assert (args.command, args.cwd, args.clipboard, args.dry_run) == ("run", target.resolve(), clipboard, False)
     assert "No execution started" in output
     assert private_task not in output
+
+
+def test_brief_plan_reuses_source_install_launcher(monkeypatch, tmp_path, capsys):
+    launcher = tmp_path / "source install" / ("layman.exe" if os.name == "nt" else "layman")
+    launcher.parent.mkdir()
+    launcher.touch()
+    monkeypatch.setattr(sys, "argv", [str(launcher), "plan", "--brief", "--cwd", str(tmp_path)])
+    monkeypatch.setattr("shutil.which", lambda *a, **k: None)
+    monkeypatch.setattr(cli, "_input_task", lambda **kwargs: "Fix src/a.py null handling")
+
+    assert cli.main() == 0
+    next_command = capsys.readouterr().out.splitlines()[2]
+    prefix = "& " if os.name == "nt" else ""
+    assert next_command.startswith(f"{prefix}'{launcher}' run --cwd ")
 
 
 def test_plan_default_output_remains_json(monkeypatch, tmp_path, capsys):
