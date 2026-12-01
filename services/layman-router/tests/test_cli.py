@@ -317,6 +317,65 @@ def test_plan_default_output_remains_json(monkeypatch, tmp_path, capsys):
     assert result["stores_task_or_code"] is False
 
 
+@pytest.mark.parametrize("explicit_target,clipboard", [(False, False), (False, True), (True, False), (True, True)])
+def test_plan_json_exposes_next_command_for_resolved_workspace(monkeypatch, tmp_path, capsys, explicit_target, clipboard):
+    target = tmp_path / "中文项目 space"
+    target.mkdir()
+    monkeypatch.chdir(tmp_path if explicit_target else target)
+    monkeypatch.setattr(sys, "argv", [__file__])
+    monkeypatch.setattr(cli, "_input_task", lambda **kwargs: "Fix src/a.py null handling")
+    monkeypatch.setattr(cli, "run_plus_task", lambda *a, **k: pytest.fail("Preview must not execute"))
+    args = ["plan"] + (["--cwd", target.name] if explicit_target else [])
+    if clipboard:
+        args.append("--clipboard")
+
+    assert cli.main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    keys = list(result)
+    assert keys[keys.index("workspace") + 1] == "next_command"
+    workspace = target.resolve()
+    assert result["workspace"] == str(workspace)
+    next_command = result["next_command"]
+    clipboard_flag = " --clipboard" if clipboard else ""
+    assert next_command == f"layman run --cwd '{workspace}'{clipboard_flag}"
+    run_args = cli.build_parser().parse_args(shlex.split(next_command)[1:])
+    assert (run_args.command, run_args.cwd, run_args.clipboard, run_args.dry_run) == ("run", workspace, clipboard, False)
+
+    assert cli.main([*args, "--brief"]) == 0
+    assert capsys.readouterr().out.splitlines()[2] == next_command
+
+
+def test_plan_json_reuses_source_install_launcher(monkeypatch, tmp_path, capsys):
+    launcher = tmp_path / "source install" / ("layman.exe" if os.name == "nt" else "layman")
+    launcher.parent.mkdir()
+    launcher.touch()
+    task = "Fix src/a.py null handling"
+    workspace = (tmp_path / "中文项目 space").resolve()
+    workspace.mkdir()
+    plan = cli.create_task_plan(task, workspace)
+    original = json.dumps(plan, indent=2, ensure_ascii=False)
+    monkeypatch.setattr(sys, "argv", [str(launcher), "plan", "--cwd", str(workspace), "--clipboard"])
+    monkeypatch.setattr("shutil.which", lambda *a, **k: None)
+    monkeypatch.setattr(cli, "_input_task", lambda **kwargs: task)
+    monkeypatch.setattr(cli, "create_task_plan", lambda *args: plan)
+
+    assert cli.main() == 0
+    result = json.loads(capsys.readouterr().out)
+    next_command = result.pop("next_command")
+    prefix = "& " if os.name == "nt" else ""
+    assert next_command == f"{prefix}'{launcher}' run --cwd '{workspace}' --clipboard"
+    command_parts = shlex.split(next_command)
+    launcher_index = 1 if os.name == "nt" else 0
+    assert command_parts[launcher_index] == str(launcher)
+    run_args = cli.build_parser().parse_args(command_parts[launcher_index + 1:])
+    assert (run_args.command, run_args.cwd, run_args.clipboard, run_args.dry_run) == ("run", workspace, True, False)
+    assert json.dumps(result, indent=2, ensure_ascii=False) == original
+    assert json.dumps(plan, indent=2, ensure_ascii=False) == original
+
+    assert cli.main([*sys.argv[1:], "--brief"]) == 0
+    assert capsys.readouterr().out.splitlines()[2] == next_command
+
+
 def test_offline_plan_does_not_import_api_server(tmp_path):
     code = (
         "import sys\n"
