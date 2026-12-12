@@ -17,7 +17,7 @@ python todo.py list
 
 - `add ""` 和 `add "   "` 都应报错、返回非零退出码，且不写入对应条目。
 - `add "Buy milk"` 应成功，重新运行 `list` 仍应显示该标题。
-- 查验终端中的 `add`、`list` 输出和所用的 `todos.json`。自动验收用例在 `test_todo.py`，在道具目录运行 `python -m pytest -v`，证据在该次测试的终端摘要。需预装 pytest，运行时无需网络或模型。缺陷复现用例当前通过，两个拒绝用例当前为 `XFAIL`。修复后，复现用例应跳过，拒绝用例可显示 `XPASS`。
+- 查验终端中的 `add`、`list` 输出和所用的 `todos.json`。自动验收用例在 `test_todo.py`，在道具目录用预装了 pytest 的独立虚拟环境的 Python 运行 `python -m pytest -v`，证据在该次测试的终端摘要。pytest 需在观察前预装（安装需要网络），运行时无需网络或模型。缺陷复现用例当前通过，两个拒绝用例当前为 `XFAIL`。修复后，复现用例应跳过，拒绝用例可显示 `XPASS`。
 
 ## 给试用用户的任务原话
 
