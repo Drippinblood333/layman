@@ -33,6 +33,8 @@ python3 -m venv .venv
 
 按提示输入你的想法即可离线查看计划，无需安装 Codex、登录或运行 `setup`。要体验上面的对话，请先安装 Codex CLI，按[指南配置插件](docs/INSTALL.md#source-installation)，用 ChatGPT 账号登录并重启 Codex。
 
+[半年产品规划（2026 年 12 月至 2027 年 5 月）](docs/ROADMAP_2026-12_2027-05.md)
+
 ![Layman 产品流程演示](docs/assets/layman-demo.gif)
 
 [安装文档](docs/INSTALL.md) · [架构](docs/ARCHITECTURE.md) · [产品方向](docs/PRODUCT_DIRECTION_2026-08-12.md) · [安全](docs/SECURITY.md) · [评测](docs/BENCHMARKS.md) · [发布进度](docs/V3_RELEASE_CHECKLIST.md)

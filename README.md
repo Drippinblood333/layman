@@ -33,6 +33,8 @@ python3 -m venv .venv
 
 Type your idea when prompted. Offline planning works without Codex, login, or `setup`. To try the conversation above, follow the [plugin setup steps](docs/INSTALL.md#source-installation) with Codex CLI, sign in with ChatGPT, and restart Codex.
 
+[Six-month product roadmap (中文, Dec 2026–May 2027)](docs/ROADMAP_2026-12_2027-05.md)
+
 ![Layman illustrated walkthrough](docs/assets/layman-demo.gif)
 
 [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Product direction](docs/PRODUCT_DIRECTION_2026-08-12.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release status](docs/V3_RELEASE_CHECKLIST.md)
