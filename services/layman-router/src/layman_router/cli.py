@@ -6,6 +6,8 @@ import http.client
 import json
 import os
 import secrets
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -133,11 +135,33 @@ def _input_task(*, clipboard: bool = False) -> str:
     return task
 
 
-def _brief_plan(plan: dict) -> str:
+def _powershell_quote(value: str) -> str:
+    # PowerShell also recognizes typographic single quotes as delimiters.
+    escaped = value.translate(str.maketrans({quote: quote * 2 for quote in "'‘’‚‛"}))
+    return f"'{escaped}'"
+
+
+def _brief_run_command(workspace: str, *, clipboard: bool) -> str:
+    quote = _powershell_quote if os.name == "nt" else shlex.quote
+    executable = "layman"
+    launcher = Path(sys.argv[0])
+    if launcher.name.lower() in {"layman", "layman.exe"} and launcher.is_file():
+        on_path = shutil.which("layman")
+        if not on_path or Path(on_path).absolute() != launcher.absolute():
+            executable = quote(str(launcher.absolute()))
+            if os.name == "nt":
+                executable = f"& {executable}"
+    clipboard_flag = " --clipboard" if clipboard else ""
+    return f"{executable} run --cwd {quote(workspace)}{clipboard_flag}"
+
+
+def _brief_plan(plan: dict, *, clipboard: bool) -> str:
     route = plan["route"]
+    workspace = plan["workspace"]
     lines = [
         "Offline plan. No execution started; readiness is not verified.",
-        f"Workspace: {plan['workspace']}",
+        f"Workspace: {workspace}",
+        _brief_run_command(workspace, clipboard=clipboard),
         f"Stage: {plan['project_stage']} | Risk: {plan['risk']} | Mode: {plan['execution']}",
         f"Permissions: {route['sandbox']}",
         (
@@ -368,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "plan":
             plan = create_task_plan(_input_task(clipboard=args.clipboard), args.cwd)
-            print(_brief_plan(plan) if args.brief else json.dumps(plan, indent=2, ensure_ascii=False))
+            print(_brief_plan(plan, clipboard=args.clipboard) if args.brief else json.dumps(plan, indent=2, ensure_ascii=False))
             return 0
         if args.command == "run":
             result = run_plus_task(
