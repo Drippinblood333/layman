@@ -1,16 +1,47 @@
 # Layman
 
-**Make Codex easier to use: clarify the task, choose a path, and check the result.**
+**Layman turns plain words into a plan, a next command, and a verified Codex run — for people who don't write prompts.**
 
-Layman helps you plan and run Codex tasks without changing your request. It suggests next steps, selects models by task rules, and sets file, tool and output budgets. Some recognized vague phrases trigger clarification questions.
+[中文说明](README.zh-CN.md) · [Install](#install) · [First use](#first-use)
 
-Preview plans offline; execution needs ChatGPT sign-in, while separate API routing needs an API key. Check the verification evidence, not just a successful exit. Default-workflow token savings remain unproven (Experimental).
+## A 30-second demo
 
-[中文说明](README.zh-CN.md) · [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Product direction](docs/PRODUCT_DIRECTION_2026-08-12.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release status](docs/V3_RELEASE_CHECKLIST.md)
+*Illustrative Codex conversation, paraphrased. For an offline plan, use `layman plan --brief`.*
+
+> **You** · `$layman` I want to remember what I ate today. Where should I start?<br>
+> **Layman** · Start with a Save button and today's list. Use `$layman-auto` to build it and check that meals stay on the list after a refresh.<br>
+> **You** · `$layman-auto` Make a page where I can save meals and see today's list. Check that my meals are still there after a refresh.<br>
+> **Codex** · Built the page and tested it in a browser.<br>
+> **Layman** · After saving “Noodles” and refreshing, I saw “Noodles” exactly once on today's list. Other browsers are untested.
+
+Layman **automatically picks the model and reasoning effort** for each task — Fast (GPT-6 Luna/low), Balanced (GPT-6.2 Sol/medium), or Deep (GPT-6.3 Astra/high).
+
+## Install
+
+No public release or PyPI package yet. [One-line installation](docs/INSTALL.md#standalone-installation) is planned for the first release, with no Python required.
+
+Install from source with Git and Python 3.11+. Follow the [full Windows and macOS/Linux guide](docs/INSTALL.md#source-installation) or try the macOS/Linux quick start below.
+
+```bash
+git clone https://github.com/Drippinblood333/layman.git
+cd layman
+python3 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r services/layman-router/requirements.lock
+.venv/bin/python -m pip install --no-deps services/layman-router
+.venv/bin/layman plan --brief
+```
+
+Type your idea when prompted. Offline planning works without Codex, login, or `setup`. To try the conversation above, follow the [plugin setup steps](docs/INSTALL.md#source-installation) with Codex CLI, sign in with ChatGPT, and restart Codex.
 
 ![Layman illustrated walkthrough](docs/assets/layman-demo.gif)
 
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Product direction](docs/PRODUCT_DIRECTION_2026-08-12.md) · [Security](docs/SECURITY.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release status](docs/V3_RELEASE_CHECKLIST.md)
+
 ## One outcome, four entry points
+
+Our goal is a lightweight way to clarify ideas, craft prompts, and choose a model and reasoning effort. Support for more platforms is planned.
+
+Layman preserves your request, suggests next steps, and sets file, tool, and output budgets. It asks for clarification when it recognizes certain vague phrases.
 
 | Entry point | What the user gets |
 |---|---|
@@ -23,11 +54,7 @@ Layman composes only the modules needed for the task: context selection, workflo
 
 ## Plus and API modes
 
-An opt-in, reversible repeated-log encoder is available for automatic API tool outputs and as `layman compact-output`. It follows RTK's repeated-lines-with-counts strategy without vendoring its code. [Offline measurements](docs/BENCHMARKS.md#lossless-repeated-tool-output-offline-only) establish exact reconstruction and smaller synthetic log bytes, not total task-token savings. It does not automatically intercept Plus shell tools.
-
-Experimental: exact text restoration does not guarantee equally correct model answers. In a [paired synthetic log-extraction pilot](docs/LOSSLESS_LOG_PILOT_V2_2026-10-18.md), raw input passed the answer gate and encoded input failed it. Lower usage therefore did not qualify as verified savings. Leave encoding off unless your own task-quality checks pass.
-
-A [separate clarified-contract pilot](docs/INDEPENDENT_LOG_CONTRACT_PILOT_2026-10-18.md) has two passing synthetic extraction pairs with lower total tokens. This limited result does not establish general coding or invoice savings, or erase earlier failures.
+Plus execution requires ChatGPT sign-in. Separate API routing requires an API key. Check the reported evidence before trusting a successful exit. Token optimization is experimental, and savings in the default workflow remain unproven.
 
 | Capability | ChatGPT login | OpenAI API key |
 |---|---:|---:|
@@ -40,22 +67,9 @@ A [separate clarified-contract pilot](docs/INDEPENDENT_LOG_CONTRACT_PILOT_2026-1
 
 A ChatGPT subscription does not include API billing. Layman never retries a Plus task through an API key and never presents subscription calibration as measured API invoice savings.
 
-## Install
-
-No public release exists yet. Use [source installation](docs/INSTALL.md#source-installation)
-for now. It requires Git and Python 3.11+; the guide includes both Windows and
-macOS/Linux commands, without installing development tools or requiring virtual
-environment activation. You can try offline planning before setup, without Codex
-or credentials. Plugin setup additionally requires a working Codex CLI; Plus task
-execution needs ChatGPT sign-in. After source installation, use the documented full
-virtual-environment command paths: the shorter `layman` examples below require
-an executable already available on PATH.
-
-Future standalone installation will not require Python. Those installer commands
-are documented [separately](docs/INSTALL.md#standalone-installation), but have no
-installable release target yet.
-
 ## First use
+
+Source installs need only runtime dependencies. Use the [full virtual environment paths](docs/INSTALL.md#source-installation) without activating the environment. The shorthand `layman` below assumes the executable is on your PATH.
 
 In Codex, ask in ordinary language:
 
@@ -123,6 +137,14 @@ Plus/Codex and the API proxy share the same automatic routing defaults.
 The Codex catalog marks `gpt-reserve` as API-supported. We found no [official API price](https://platform.openai.com/pricing/) for it on 2026-12-29, so Fast stays on Luna.
 
 Routing remains an uncalibrated heuristic pending the repository's 30-case blinded adaptive-reasoning evaluation, which requires explicit spend approval and human review.
+
+### Repeated tool output compression (experimental, opt-in)
+
+An opt-in, reversible repeated-log encoder is available for automatic API tool outputs and as `layman compact-output`. It follows RTK's repeated-lines-with-counts strategy without vendoring its code. [Offline measurements](docs/BENCHMARKS.md#lossless-repeated-tool-output-offline-only) establish exact reconstruction and smaller synthetic log bytes, not total task-token savings. It does not automatically intercept Plus shell tools.
+
+Experimental: exact text restoration does not guarantee equally correct model answers. In a [paired synthetic log-extraction pilot](docs/LOSSLESS_LOG_PILOT_V2_2026-10-18.md), raw input passed the answer gate and encoded input failed it. Lower usage therefore did not qualify as verified savings. Leave encoding off unless your own task-quality checks pass.
+
+A [separate clarified-contract pilot](docs/INDEPENDENT_LOG_CONTRACT_PILOT_2026-10-18.md) has two passing synthetic extraction pairs with lower total tokens. This limited result does not establish general coding or invoice savings, or erase earlier failures.
 
 ### GPT-6 stable-prefix caching (opt-in)
 
