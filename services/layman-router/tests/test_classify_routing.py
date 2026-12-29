@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 from layman_router.classify import classify_task
+from layman_router.config import BUNDLED_CONFIG_PATH, REPO_CONFIG_PATH, load_config
 from layman_router.models import ProjectConfig, RouteTier, TaskType, TierConfig
 from layman_router.routing import (
     apply_route,
@@ -34,12 +35,26 @@ def test_summary_routes_fast(router_config):
     assert decision.output_verbosity == "low"
 
 
-def test_astra_and_sol_reject_none_reasoning(router_config):
-    for tier in ("balanced", "deep"):
-        values = router_config.tiers[tier].model_dump()
-        values["reasoning_effort"] = "none"
-        with pytest.raises(ValueError, match="does not support"):
-            TierConfig.model_validate(values)
+def test_bundled_and_repository_defaults_match():
+    bundled = load_config(BUNDLED_CONFIG_PATH)
+    repo = load_config(REPO_CONFIG_PATH)
+    assert bundled.price_version == repo.price_version
+    assert bundled.tiers == repo.tiers
+    assert {tier: (spec.model, spec.reasoning_effort) for tier, spec in repo.tiers.items()} == {
+        "fast": ("gpt-6-luna", "low"),
+        "balanced": ("gpt-6.2-sol", "medium"),
+        "deep": ("gpt-6.3-astra", "high"),
+    }
+
+
+@pytest.mark.parametrize("model", ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol"])
+def test_astra_and_sol_reject_none_reasoning(router_config, model):
+    values = router_config.tiers["balanced"].model_dump()
+    values["model"] = model
+    assert TierConfig.model_validate(values).model == model
+    values["reasoning_effort"] = "none"
+    with pytest.raises(ValueError, match="does not support"):
+        TierConfig.model_validate(values)
 
 
 def test_high_risk_routes_deep(router_config):
@@ -146,7 +161,7 @@ def test_auto_route_replaces_only_policy_fields(router_config):
     }
     decision = decide_route(classify_task(payload, router_config), router_config)
     routed = apply_route(payload, decision)
-    assert routed["model"] == "gpt-6.1-sol"
+    assert routed["model"] == "gpt-6.2-sol"
     assert routed["reasoning"] == {"effort": "medium", "summary": "auto"}
     assert routed["text"] == {"format": {"type": "text"}, "verbosity": "low"}
     assert routed["max_output_tokens"] == 1000
@@ -447,7 +462,7 @@ def test_contract_availability_fallback_escalates_bound_model_and_effort_togethe
     assert initial.reasoning_effort == "low"
     assert fallback is not None
     assert fallback.route_tier == RouteTier.BALANCED
-    assert fallback.selected_model == "gpt-6.1-sol"
+    assert fallback.selected_model == "gpt-6.2-sol"
     assert fallback.reasoning_effort == "medium"
 
 

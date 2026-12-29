@@ -50,7 +50,18 @@ else
   echo 'No SHA-256 utility found (sha256sum or shasum required)' >&2; exit 1
 fi
 if [ "$actual" != "$expected" ]; then echo "SHA-256 verification failed for $asset" >&2; exit 1; fi
-unzip -q "$tmp/$asset" -d "$tmp/unpacked"
+if command -v unzip >/dev/null 2>&1; then
+  unzip -q "$tmp/$asset" -d "$tmp/unpacked"
+elif command -v python3 >/dev/null 2>&1; then
+  python3 -I -m zipfile -e "$tmp/$asset" "$tmp/unpacked"
+elif command -v bsdtar >/dev/null 2>&1; then
+  mkdir "$tmp/unpacked"
+  # Keep bsdtar's default protections against absolute paths, .. and symlink traversal.
+  bsdtar -xf "$tmp/$asset" -C "$tmp/unpacked"
+else
+  echo 'No ZIP extractor found. Install unzip, python3 or bsdtar and retry.' >&2
+  exit 1
+fi
 for name in layman BUILD.json bundle-audit.json runtime-dependencies.json standalone-components.json THIRD_PARTY_NOTICES.md; do
   if [ ! -f "$tmp/unpacked/$name" ]; then echo "Required package file not found: $name" >&2; exit 1; fi
 done

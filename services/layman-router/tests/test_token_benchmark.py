@@ -545,9 +545,9 @@ def test_direct_baseline_is_balanced_medium_not_deep(tmp_path, monkeypatch, rout
 
     monkeypatch.setattr(benchmark.subprocess, "run", runner)
     result = benchmark._direct_run(CASES[0], tmp_path, "fake")
-    assert result["model"] == "gpt-6.1-sol"
+    assert result["model"] == "gpt-6.2-sol"
     assert result["effort"] == "medium"
-    assert seen[0][seen[0].index("-m") + 1] == "gpt-6.1-sol"
+    assert seen[0][seen[0].index("-m") + 1] == "gpt-6.2-sol"
     assert result["usage_incomplete"] is True
 
 
