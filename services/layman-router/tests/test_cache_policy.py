@@ -32,7 +32,7 @@ def test_explicit_cache_is_opt_in_and_does_not_forward_layman_metadata():
             "layman_project_id": "internal",
         },
     }
-    prepared, policy = prepare_upstream_payload(payload, automatic=True, selected_model="gpt-6.1-sol")
+    prepared, policy = prepare_upstream_payload(payload, automatic=True, selected_model="gpt-6.2-sol")
     assert policy.mode == "explicit"
     assert policy.breakpoints == 1
     assert prepared["prompt_cache_key"] == "docs-v1"
@@ -53,8 +53,8 @@ def test_router_control_metadata_is_not_sent_upstream_when_cache_is_off():
     [
         ({"model": "auto", "input": explicit_prefix(), "metadata": {"layman_prompt_cache": "explicit"}}, True, "gpt-6-luna", "cache_key"),
         ({"model": "auto", "input": "hello", "metadata": {"layman_prompt_cache": "explicit", "layman_prompt_cache_key": "key"}}, True, "gpt-6-luna", "requires"),
-        ({"model": "gpt-6-astra", "input": explicit_prefix(), "metadata": {"layman_prompt_cache": "explicit", "layman_prompt_cache_key": "key"}}, False, "gpt-6-astra", "automatic"),
-        ({"model": "auto", "input": explicit_prefix(), "prompt_cache_key": "native", "metadata": {"layman_prompt_cache": "explicit", "layman_prompt_cache_key": "key"}}, True, "gpt-6.1-sol", "either"),
+        ({"model": "gpt-6.3-astra", "input": explicit_prefix(), "metadata": {"layman_prompt_cache": "explicit", "layman_prompt_cache_key": "key"}}, False, "gpt-6.3-astra", "automatic"),
+        ({"model": "auto", "input": explicit_prefix(), "prompt_cache_key": "native", "metadata": {"layman_prompt_cache": "explicit", "layman_prompt_cache_key": "key"}}, True, "gpt-6.2-sol", "either"),
     ],
 )
 def test_explicit_cache_rejects_ambiguous_or_unsupported_requests(payload, automatic, model, message):

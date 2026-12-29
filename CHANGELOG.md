@@ -2,6 +2,7 @@
 
 ## 1.0.0 - Unreleased
 
+- Updated shared Plus/Codex and API defaults to GPT-6.2 Sol (balanced, medium) and GPT-6.3 Astra (deep, high) with 2026-12-29 standard and long-context API rates. Fast keeps GPT-6 Luna (low) because Codex lists `gpt-reserve` as API-supported but no official API price was found. Routing remains an uncalibrated heuristic.
 - Added opt-in reversible repeated-line encoding for automatic Responses tool outputs and `layman compact-output`; preserve call IDs, all diagnostics and raw safety classification, with byte-only offline measurements rather than unproven task-token claims.
 - Added an invited-user acceptance protocol covering installation, paired task outcomes, intervention/time/token accounting and privacy-preserving quality review; actual participant testing remains pending.
 - Made cross-platform release assembly a read-only ordinary-CI gate, keeping publication separately tag-guarded; standardized lock-file and bundled license-notice line endings without bypassing integrity checks.
@@ -19,7 +20,6 @@
 - Added adaptive file-reading, tool-output, final-answer and native compaction budgets.
 - Added opt-in exact context deduplication for automatic API requests and privacy-minimized optimization metrics.
 - Added opt-in GPT-6 stable-prefix caching with caller-marked API blocks, local cache read/write visibility, and stripping of Layman-only metadata before upstream forwarding.
-- Migrated the automatic route to GPT-6 Luna, GPT-6.1 Sol and GPT-6 Astra, refreshed the official 2026-10-09 standard prices, and retained 272K-threshold long-context cost estimation.
 - Made standalone builds exclude development-only packages discovered by local PyInstaller hooks, so the embedded-distribution audit matches the hash-locked runtime set in contributor and clean-CI environments.
 - Made Windows Codex discovery probe real executability and fall back to healthy VS Code/Cursor bundled CLIs when wrappers are broken.
 - Made uninstall remove the Codex plugin and local marketplace before optional data purging.

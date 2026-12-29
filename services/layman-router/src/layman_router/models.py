@@ -53,7 +53,9 @@ class TierConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_gpt6_effort(self) -> TierConfig:
-        if self.model in {"gpt-6-astra", "gpt-6.1-sol"} and self.reasoning_effort == "none":
+        if self.reasoning_effort == "none" and self.model in {
+            "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol",
+        }:
             raise ValueError(f"{self.model} does not support reasoning effort 'none'")
         return self
 

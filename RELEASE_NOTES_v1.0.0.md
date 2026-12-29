@@ -8,7 +8,9 @@ ChatGPT Plus users do not need an API key for `$layman`, `$layman-auto`, or the 
 
 Before general availability, the release candidate must pass all automated gates, fresh-machine installation checks, the 36-call Plus calibration and invited-user acceptance with no unresolved P0/P1 issue.
 
-The Windows release candidate probes Codex executables before selecting one, so a broken npm wrapper does not mask a healthy CLI bundled by a supported editor. Uninstall removes both the Layman plugin and its local marketplace before optional data purging. Automatic API routing now uses GPT-6 Luna, GPT-6.1 Sol and GPT-6 Astra. Cost estimates use the official 2026-10-09 standard prices and switch the full request to long-context rates above 272K input tokens.
+The Windows release candidate probes Codex executables before selecting one, so a broken npm wrapper does not mask a healthy CLI bundled by a supported editor. Uninstall removes both the Layman plugin and its local marketplace before optional data purging.
+
+Plus/Codex and the API proxy share the same uncalibrated routing heuristic. The defaults are GPT-6 Luna (fast, low effort), GPT-6.2 Sol (balanced, medium effort) and GPT-6.3 Astra (deep, high effort). API cost estimates use the 2026-12-29 standard prices and switch the full request to long-context rates above 272K input tokens.
 
 The release wheel and source distribution include the complete Layman local marketplace, so package installs can run `layman setup` without a repository checkout. CI independently clean-installs both formats and verifies every bundled plugin file. GitHub Release publishing stages a flat allowlisted asset set so installer filenames and checksum entries stay identical.
 

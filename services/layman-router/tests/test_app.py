@@ -232,7 +232,7 @@ async def test_conversational_destructive_confirmation_routes_deep_without_plain
 
     assert result.status_code == 200
     assert result.headers["x-layman-route-tier"] == "deep"
-    assert seen[0]["model"] == "gpt-6-astra"
+    assert seen[0]["model"] == "gpt-6.3-astra"
     recent = app.state.store.recent()[0]
     assert recent["risk"] == "high"
     assert destructive_secret not in json.dumps(recent, ensure_ascii=False)
@@ -505,7 +505,7 @@ async def test_retryable_error_falls_back_once(router_config):
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         result = await client.post("/v1/responses", headers={"Authorization": "Bearer secret"}, json={"model": "auto", "input": "总结"})
     assert result.status_code == 200
-    assert seen == ["gpt-6-luna", "gpt-6.1-sol"]
+    assert seen == ["gpt-6-luna", "gpt-6.2-sol"]
     assert result.headers["x-layman-fallback-used"] == "true"
     recent = app.state.store.recent()[0]
     assert recent["attempt_count"] == 2
@@ -519,7 +519,7 @@ async def test_validation_fallback_accumulates_and_prices_each_attempt(router_co
     calls = []
     first = response_body("gpt-6-luna")
     first["status"] = "incomplete"
-    second = response_body("gpt-6.1-sol")
+    second = response_body("gpt-6.2-sol")
     for response in (first, second):
         response["usage"]["input_tokens"] = 200_000
         response["usage"]["input_tokens_details"]["cached_tokens"] = 20_000
@@ -565,7 +565,7 @@ async def test_all_retryable_http_statuses_fall_back_once(router_config, status)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         result = await client.post("/v1/responses", headers={"Authorization": "Bearer secret"}, json={"model": "auto", "input": "总结"})
     assert result.status_code == 200
-    assert calls == ["gpt-6-luna", "gpt-6.1-sol"]
+    assert calls == ["gpt-6-luna", "gpt-6.2-sol"]
 
 
 @pytest.mark.asyncio
@@ -623,7 +623,7 @@ async def test_streaming_prefetches_one_complete_sse_event(router_config):
 @pytest.mark.asyncio
 async def test_stream_retry_before_first_event(router_config):
     calls = []
-    terminal = response_body("gpt-6.1-sol")
+    terminal = response_body("gpt-6.2-sol")
     success = f'event: response.completed\ndata: {json.dumps({"type": "response.completed", "response": terminal})}\n\n'.encode()
 
     async def upstream(request: httpx.Request):
@@ -636,7 +636,7 @@ async def test_stream_retry_before_first_event(router_config):
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         result = await client.post("/v1/responses", headers={"Authorization": "Bearer secret"}, json={"model": "auto", "input": "总结", "stream": True})
     assert result.status_code == 200
-    assert calls == ["gpt-6-luna", "gpt-6.1-sol"]
+    assert calls == ["gpt-6-luna", "gpt-6.2-sol"]
     assert result.content == success
     recent = app.state.store.recent()[0]
     assert recent["attempt_count"] == 2
@@ -647,7 +647,7 @@ async def test_stream_retry_before_first_event(router_config):
 @pytest.mark.asyncio
 async def test_empty_stream_falls_back_before_forwarding(router_config):
     calls = []
-    terminal = response_body("gpt-6.1-sol")
+    terminal = response_body("gpt-6.2-sol")
     success = f'event: response.completed\ndata: {json.dumps({"type": "response.completed", "response": terminal})}\n\n'.encode()
 
     async def upstream(request: httpx.Request):
@@ -660,7 +660,7 @@ async def test_empty_stream_falls_back_before_forwarding(router_config):
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         result = await client.post("/v1/responses", headers={"Authorization": "Bearer secret"}, json={"model": "auto", "input": "总结", "stream": True})
     assert result.status_code == 200
-    assert calls == ["gpt-6-luna", "gpt-6.1-sol"]
+    assert calls == ["gpt-6-luna", "gpt-6.2-sol"]
     assert result.content == success
 
 
