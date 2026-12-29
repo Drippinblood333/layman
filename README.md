@@ -112,7 +112,17 @@ layman start
 
 API context deduplication remains opt-in with `metadata.layman_context_mode="safe"`. It removes only exact old prose duplicates and preserves the current user message, system/developer instructions, code blocks, and tool content. Telemetry excludes prompts, code, tool arguments, API keys, and answer text.
 
-The current automatic API route maps fast tasks to GPT-6 Luna at low effort/verbosity, balanced tasks to GPT-6.1 Sol at medium effort and low verbosity, and deep tasks to GPT-6 Astra at high effort and medium verbosity. This heuristic is deliberately marked uncalibrated until the repository's 30-case blinded adaptive-reasoning protocol is run with explicit spend approval and human review.
+Plus/Codex and the API proxy share the same automatic routing defaults.
+
+| Tier | Model | Reasoning effort | API verbosity |
+| --- | --- | --- | --- |
+| Fast | `gpt-6-luna` | Low | Low |
+| Balanced | `gpt-6.2-sol` | Medium | Low |
+| Deep | `gpt-6.3-astra` | High | Medium |
+
+The Codex catalog marks `gpt-reserve` as API-supported. We found no [official API price](https://platform.openai.com/pricing/) for it on 2026-12-29, so Fast stays on Luna.
+
+Routing remains an uncalibrated heuristic pending the repository's 30-case blinded adaptive-reasoning evaluation, which requires explicit spend approval and human review.
 
 ### GPT-6 stable-prefix caching (opt-in)
 

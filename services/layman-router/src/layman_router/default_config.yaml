@@ -8,7 +8,7 @@ dashboard_enabled: true
 demo_mode: false
 telemetry_retention_days: 90
 upstream_timeout_seconds: 120
-price_version: "openai-standard-2026-10-09"
+price_version: "openai-standard-2026-12-29"
 tiers:
   fast:
     model: gpt-6-luna
@@ -22,7 +22,7 @@ tiers:
       output_per_million: 0.5
       long_context: {threshold_tokens: 272000, input_per_million: 0.2, cached_input_per_million: 0.02, cache_write_per_million: 0.25, output_per_million: 0.75}
   balanced:
-    model: gpt-6.1-sol
+    model: gpt-6.2-sol
     reasoning_effort: medium
     verbosity: low
     max_output_tokens: 1500
@@ -33,16 +33,16 @@ tiers:
       output_per_million: 10.0
       long_context: {threshold_tokens: 272000, input_per_million: 4.0, cached_input_per_million: 0.2, cache_write_per_million: 5.0, output_per_million: 15.0}
   deep:
-    model: gpt-6-astra
+    model: gpt-6.3-astra
     reasoning_effort: high
     verbosity: medium
     max_output_tokens: 2500
     pricing:
-      input_per_million: 10.0
-      cached_input_per_million: 1.0
-      cache_write_per_million: 12.5
-      output_per_million: 50.0
-      long_context: {threshold_tokens: 272000, input_per_million: 20.0, cached_input_per_million: 2.0, cache_write_per_million: 25.0, output_per_million: 75.0}
+      input_per_million: 8.0
+      cached_input_per_million: 0.4
+      cache_write_per_million: 10.0
+      output_per_million: 40.0
+      long_context: {threshold_tokens: 272000, input_per_million: 16.0, cached_input_per_million: 0.8, cache_write_per_million: 20.0, output_per_million: 60.0}
 projects:
   default:
     default_quality: standard

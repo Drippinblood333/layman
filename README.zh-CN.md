@@ -82,7 +82,17 @@ layman run --clipboard
 
 默认不保存 Prompt、代码、工具参数、API Key 或回答正文。API 去重仅在显式设置 `metadata.layman_context_mode="safe"` 时处理旧历史里的完全相同普通文本。
 
-当前 API 自动路由为：Fast 使用 GPT-6 Luna（低推理、低冗长度），Balanced 使用 GPT-6.1 Sol（中推理、低冗长度），Deep 使用 GPT-6 Astra（高推理、中冗长度）。该策略仍明确标记为“启发式、未校准”；只有在获得付费调用许可并完成人工复核后，30 个盲测留出任务才能用于下调模型或推理档位。
+Plus/Codex 和 API 代理共用以下自动路由默认配置。
+
+| 档位 | 模型 | 推理强度 | API 输出详细程度 |
+| --- | --- | --- | --- |
+| Fast | `gpt-6-luna` | 低 | 低 |
+| Balanced | `gpt-6.2-sol` | 中 | 低 |
+| Deep | `gpt-6.3-astra` | 高 | 中 |
+
+Codex 目录将 `gpt-reserve` 标为支持 API，但截至 2026-12-29，[官方 API 价目表](https://platform.openai.com/pricing/)中未查到该模型的价格，因此 Fast 继续使用 Luna。
+
+该路由策略仍标记为“启发式、未校准”。只有在获得付费调用许可并完成人工复核后，30 个盲测留出任务才能用于下调模型或推理档位。
 
 ### 重复工具日志压缩（实验性，显式开启）
 

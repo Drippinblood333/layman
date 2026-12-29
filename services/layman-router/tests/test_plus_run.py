@@ -500,7 +500,7 @@ def test_explicit_read_only_execution_aligns_all_permission_controls(monkeypatch
 def test_plan_uses_deep_read_only_for_high_risk(router_config):
     plan = plus_task_plan("请分析生产支付数据库迁移风险", config=router_config)
     assert plan["route_tier"] == "deep"
-    assert plan["model"] == "gpt-6-astra"
+    assert plan["model"] == "gpt-6.3-astra"
     assert plan["sandbox"] == "read-only"
     assert plan["expanded_file_budget"] == 20
 
@@ -604,7 +604,7 @@ def test_model_unavailable_only_falls_upward(tmp_path: Path):
         return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
     result = run_plus_task("请总结内容", cwd=tmp_path, codex_path=sys.executable, runner=fake_runner)
-    assert models == ["gpt-6-luna", "gpt-6.1-sol"]
+    assert models == ["gpt-6-luna", "gpt-6.2-sol"]
     assert result["route_tier"] == "balanced"
     assert result["fallback_used"] is True
     assert result["usage_incomplete"] is True

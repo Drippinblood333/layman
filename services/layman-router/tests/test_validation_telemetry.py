@@ -52,12 +52,12 @@ def test_cost_uses_long_context_rates_above_272k(router_config):
     assert estimate_cost(long, price) == round(((272_001 * 0.2) + (1000 * 0.75)) / 1_000_000, 9)
 
 
-def test_official_2026_10_09_standard_prices_are_loaded(router_config):
-    assert router_config.price_version == "openai-standard-2026-10-09"
+def test_official_2026_12_29_standard_prices_are_loaded(router_config):
+    assert router_config.price_version == "openai-standard-2026-12-29"
     expected = {
         "fast": (0.1, 0.01, 0.125, 0.5, 0.2, 0.02, 0.25, 0.75),
         "balanced": (2.0, 0.1, 2.5, 10.0, 4.0, 0.2, 5.0, 15.0),
-        "deep": (10.0, 1.0, 12.5, 50.0, 20.0, 2.0, 25.0, 75.0),
+        "deep": (8.0, 0.4, 10.0, 40.0, 16.0, 0.8, 20.0, 60.0),
     }
     for tier, values in expected.items():
         price = router_config.tiers[tier].pricing

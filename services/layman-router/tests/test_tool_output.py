@@ -50,7 +50,7 @@ def test_tool_encoding_is_opt_in_auto_only_and_preserves_other_items():
         {"type": "function_call_output", "call_id": "c2", "output": [{"type": "input_image"}]},
         {"type": "function_call", "call_id": "c1", "arguments": text},
     ]}
-    for original in (payload, {**payload, "model": "gpt-6-astra", "metadata": {"layman_tool_output_mode": "lossless_lines"}}):
+    for original in (payload, {**payload, "model": "gpt-6.3-astra", "metadata": {"layman_tool_output_mode": "lossless_lines"}}):
         prepared, report = optimize_tool_outputs(original)
         assert prepared == original
         assert report.mode == "off"
