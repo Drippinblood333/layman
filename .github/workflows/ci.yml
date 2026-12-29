@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15, ubuntu-latest]
+        os: [windows-latest, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -23,6 +23,7 @@ jobs:
       - name: Audit locked runtime dependencies
         run: python -m pip_audit --require-hashes -r services/layman-router/requirements.lock --progress-spinner off --vulnerability-service osv
       - run: python -m pytest ./services/layman-router
+      - run: python -m pytest examples/first-use-todo/
       - run: python -m pytest evals/adaptive-reasoning-v1/test_benchmark.py
       - run: python evals/adaptive-reasoning-v1/benchmark.py validate-only
       - run: python evals/check_router_v2.py
@@ -54,6 +55,7 @@ jobs:
           exit 1
 
   standalone:
+    needs: [test]
     strategy:
       fail-fast: false
       matrix:
@@ -64,10 +66,10 @@ jobs:
           - os: macos-15-intel
             platform: macos-x64
             artifact: layman-macos-x64
-          - os: macos-15
+          - os: macos-26
             platform: macos-arm64
             artifact: layman-macos-arm64
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             platform: linux-x64
             artifact: layman-linux-x64
           - os: ubuntu-24.04-arm
