@@ -1,14 +1,47 @@
 # Layman
 
-**让 Codex 更易上手：先明确需求，再选择做法，最后检查结果。**
+**不会写提示词？用大白话说出你的想法，Layman 会列出计划、给出下一条命令，再让 Codex 动手做并验证结果。**
 
-Layman 是 Codex 的任务助手：给出下一步建议，按规则选模型，设置文件、工具和输出预算。对少量已识别的含糊说法，它会追问，不改写原始要求。
+[English](README.md) · [安装](#安装) · [开始使用](#开始使用)
 
-计划可离线预览；执行需要 ChatGPT 登录，独立 API 路由另需 API key。退出成功不等于结果正确，仍需检查验证证据。默认流程的 token 收益尚未证明，仍属实验性能力。
+## 30 秒看懂 Layman
+
+*以下是 Codex 对话示例，回复经过简写。想离线看计划，可以用 `layman plan --brief`。*
+
+> **你** · `$layman` 我想记下今天吃了什么，从哪儿开始？<br>
+> **Layman** · 先做个保存按钮和一份今日清单。用 `$layman-auto` 做出来，再检查刷新后记录还在不在。<br>
+> **你** · `$layman-auto` 做个网页，能记下每顿饭、列出今天吃过的东西。试试刷新后记录还在不在。<br>
+> **Codex** · 网页做好了，我在浏览器里试了一遍。<br>
+> **Layman** · 保存“牛肉面”后刷新页面，今日清单里仍有这条记录，而且只有一条。其他浏览器还没试过。
+
+Layman 会按任务**自动选择模型和推理强度**，默认有快速（GPT-6 Luna／低）、均衡（GPT-6.2 Sol／中）和深入（GPT-6.3 Astra／高）三档。
+
+## 安装
+
+目前还没有公开发布版，也没有上架 PyPI。首个发布版计划支持[一条命令安装](docs/INSTALL.md#standalone-installation)，无需另装 Python。
+
+从源码安装需要 Git 和 Python 3.11+。请参阅 [Windows 和 macOS/Linux 完整安装指南](docs/INSTALL.md#source-installation)，或在 macOS/Linux 上直接运行以下命令。
+
+```bash
+git clone https://github.com/Drippinblood333/layman.git
+cd layman
+python3 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r services/layman-router/requirements.lock
+.venv/bin/python -m pip install --no-deps services/layman-router
+.venv/bin/layman plan --brief
+```
+
+按提示输入你的想法即可离线查看计划，无需安装 Codex、登录或运行 `setup`。要体验上面的对话，请先安装 Codex CLI，按[指南配置插件](docs/INSTALL.md#source-installation)，用 ChatGPT 账号登录并重启 Codex。
 
 ![Layman 产品流程演示](docs/assets/layman-demo.gif)
 
+[安装文档](docs/INSTALL.md) · [架构](docs/ARCHITECTURE.md) · [产品方向](docs/PRODUCT_DIRECTION_2026-08-12.md) · [安全](docs/SECURITY.md) · [评测](docs/BENCHMARKS.md) · [发布进度](docs/V3_RELEASE_CHECKLIST.md)
+
 ## 四个入口，一个结果
+
+我们希望用轻量的方式帮你理清想法、写好提示词、选好模型和推理强度。后续计划支持更多平台。
+
+Layman 会保留你的原始要求，建议下一步，设置文件、工具和输出预算，遇到能识别的含糊说法时会追问。
 
 | 入口 | 作用 |
 |---|---|
@@ -20,6 +53,8 @@ Layman 是 Codex 的任务助手：给出下一步建议，按规则选模型，
 Layman 只组合当前任务必要的模块：上下文、工作流、模型路由、安全、工具限制/输出目标和验证指引。发现测试或 CI 文件不等于这些检查已经通过，因此不会据此把项目误报为“可以发布”。
 
 ## Plus 与 API 模式
+
+使用 Plus 执行任务需要登录 ChatGPT，独立 API 路由另需 API Key。即使命令成功退出，也要检查验证证据。Token 优化仍属实验性功能，默认流程能否节省 Token 尚未得到验证。
 
 | 能力 | ChatGPT 登录 | OpenAI API Key |
 |---|---:|---:|
@@ -34,20 +69,7 @@ ChatGPT 订阅不等于 API 额度。Plus 任务失败时，Layman 不会自动�
 
 ## 开始使用
 
-目前尚无公开发布包，请先按[源码安装](docs/INSTALL.md#source-installation)操作。
-普通使用只需运行依赖，不必安装测试、审计和打包工具；一键独立安装要等验证后的发布包上线。
-源码安装需要 Git 和 Python 3.11+，文档已分别列出 Windows 与 macOS/Linux 的完整命令。
-可以先离线体验 `plan`，不需要 Codex、登录或执行 `setup`。启用插件还需要可用的
-Codex CLI，使用 Plus 执行任务还需要 ChatGPT 登录；Layman 不会代装或升级 Codex。
-源码版请使用文档中的虚拟环境完整命令路径，无需激活环境；下方简写 `layman` 的示例仅适用于命令已加入 PATH 的安装方式。
-
-独立 CLI/MCP 执行若只收到“继续”，无法确定上次目标，会先请你补充原始任务、
-剩余结果和最近验证，不启动模型、不猜任务。给出简短摘要即可，不必粘贴全部对话。
-具体的继续任务和引号内文字不受影响；这不会暂停已保存的持续目标，也不是再次索取授权。
-
-执行前会查询 Codex 原生解析后的配置，不保存正文。已有开发指令交由 Codex 保留，
-不会被 Layman 的执行说明覆盖；查询不确定时也不覆盖。原始任务、沙箱和硬预算不变，
-结果只报告采用了哪种指令策略，不显示用户指令内容。
+普通使用只需安装运行依赖，无需安装测试、审计或打包工具。Layman 不会代装或升级 Codex。源码版请使用[安装文档](docs/INSTALL.md#source-installation)中的虚拟环境完整命令路径，无需激活环境。下方简写 `layman` 的示例仅适用于命令已加入 PATH 的安装方式。
 
 在 Codex 中直接说人话：
 
@@ -68,6 +90,14 @@ layman run --clipboard
 
 `plan --brief` 只展示澄清问题、权限、预算、下一步、验收与停止条件，隐藏内部路由诊断。
 它不会执行任务，也不代表已验证可执行；去掉 `--brief` 仍输出完整 JSON。
+
+独立 CLI/MCP 执行若只收到“继续”，无法确定上次目标，会先请你补充原始任务、
+剩余结果和最近验证，不启动模型、不猜任务。给出简短摘要即可，不必粘贴全部对话。
+具体的继续任务和引号内文字不受影响；这不会暂停已保存的持续目标，也不是再次索取授权。
+
+执行前会查询 Codex 原生解析后的配置，不保存正文。已有开发指令交由 Codex 保留，
+不会被 Layman 的执行说明覆盖；查询不确定时也不覆盖。原始任务、沙箱和硬预算不变，
+结果只报告采用了哪种指令策略，不显示用户指令内容。
 
 安装与 API 配置见[安装文档](docs/INSTALL.md)。API 用户修改 Codex 配置前会看到差异预览和备份；`layman uninstall` 会先移除 Layman 插件与本地市场，再恢复受管配置，并默认保留本地数据与恢复备份。只有 Codex 引用已安全移除、目录带有效 Layman 所有权标记、该目录确由 Layman 创建且内容全部属于受管清单时，`--purge-data` 才允许删除。
 
