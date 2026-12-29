@@ -4,6 +4,7 @@ import hashlib
 import os
 import shutil
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -20,6 +21,16 @@ def shell_path(path: Path) -> str:
 
 @pytest.mark.parametrize("failure", ["none", "install", "notice_commit", "commit"])
 def test_posix_installer_preserves_old_pair_on_failure(tmp_path, failure):
+    run_installer_transaction(tmp_path, failure)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="Uses POSIX symlinks to restrict PATH")
+@pytest.mark.parametrize("failure", ["none", "extractor", "checksum"])
+def test_posix_installer_without_unzip(tmp_path, failure):
+    run_installer_transaction(tmp_path, failure, restrict_path=True)
+
+
+def run_installer_transaction(tmp_path, failure, *, restrict_path=False):
     shell = shutil.which("sh") if os.name != "nt" else "C:/Program Files/Git/bin/bash.exe"
     if not shell or not Path(shell).is_file():
         pytest.skip("POSIX shell unavailable")
@@ -43,6 +54,8 @@ def test_posix_installer_preserves_old_pair_on_failure(tmp_path, failure):
         package.writestr("THIRD_PARTY_LICENSES/fixture.txt", "new license")
     checksums = tmp_path / "SHA256SUMS.txt"
     checksums.write_text(f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n", encoding="utf-8")
+    if failure == "checksum":
+        archive.write_bytes(b"corrupted download")
     mocks = tmp_path / "mocks"
     mocks.mkdir()
     scripts = {
@@ -67,9 +80,12 @@ fi
 exec "$LAYMAN_REAL_MV" "$@"
 ''',
     }
+    if os.name == "nt":
+        # Git Bash may only have python.exe on PATH. Use the CI test interpreter.
+        scripts["python3"] = '#!/bin/sh\nexec "$LAYMAN_TEST_PYTHON" "$@"\n'
     for name, text in scripts.items():
         path = mocks / name
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")
         path.chmod(0o755)
     real_tools = subprocess.run(
         [shell, "-c", "command -v install; command -v mv"], capture_output=True, text=True, check=True,
@@ -80,6 +96,16 @@ exec "$LAYMAN_REAL_MV" "$@"
            "LAYMAN_TEST_ARCHIVE": shell_path(archive), "LAYMAN_TEST_CHECKSUMS": shell_path(checksums),
            "LAYMAN_TEST_MOCKS": shell_path(mocks), "LAYMAN_TEST_INSTALLER": shell_path(ROOT / "install.sh"),
            "LAYMAN_REAL_INSTALL": real_tools[0], "LAYMAN_REAL_MV": real_tools[1]}
+    if os.name == "nt":
+        env["LAYMAN_TEST_PYTHON"] = shell_path(Path(sys.executable))
+    if restrict_path:
+        env["PATH"] = str(mocks)
+        checksum_tool = "sha256sum" if shutil.which("sha256sum") else "shasum"
+        for tool in ("sh", "awk", "cp", "dirname", "mkdir", "mktemp", "rm", "rmdir", checksum_tool):
+            (mocks / tool).symlink_to(shutil.which(tool))
+        # The checksum error must take precedence even with no extractor available.
+        if failure == "none":
+            (mocks / "python3").symlink_to(sys.executable)
     result = subprocess.run(
         [shell, "-c", 'export PATH="$LAYMAN_TEST_MOCKS:$PATH"; exec sh "$LAYMAN_TEST_INSTALLER"'],
         env=env, capture_output=True, text=True, timeout=30, check=False,
@@ -91,7 +117,11 @@ exec "$LAYMAN_REAL_MV" "$@"
         expected = "new "
     else:
         assert result.returncode != 0, result.stdout + result.stderr
-        assert f"Injected {failure} failure" in result.stderr
+        error = {
+            "extractor": "No ZIP extractor found",
+            "checksum": "SHA-256 verification failed",
+        }.get(failure, f"Injected {failure} failure")
+        assert error in result.stderr, result.stderr
         assert binary.read_bytes() == b"old executable"
         assert "Installed Layman" not in result.stdout
         expected = "old "
