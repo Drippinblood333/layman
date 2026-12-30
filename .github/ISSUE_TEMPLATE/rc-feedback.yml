@@ -1,0 +1,58 @@
+name: RC trial feedback / RC 试用反馈
+description: 15-minute self-serve trial feedback for Layman v1.0.0-rc.1. / Layman v1.0.0-rc.1 的 15 分钟自助试用反馈。
+title: "[RC feedback]: "
+labels: [rc-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the release candidate! Please do not include API keys, private prompts, personal data, or private project code.
+        谢谢你试用候选版！请不要填写 API 密钥、私人提示词、个人信息或私人项目代码。
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / 操作系统
+      options: [Windows, macOS (Apple Silicon), macOS (Intel), Linux x64, Linux ARM64, Other / 其他]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Did installation succeed? / 安装成功了吗？
+      options: [Yes / 成功, No / 失败, Partly / 部分成功]
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck, if anywhere? / 卡在哪一步了（没卡就写“无”）？
+      description: The step, what you expected, and any error message (redact paths and keys). / 写清步骤、你的预期和报错信息（路径和密钥请打码）。
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What small task did you try? / 你试了什么小任务？
+      description: One sentence is enough. / 一句话即可。
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Did the result match your expectation? / 结果符合预期吗？
+      options: [Yes / 符合, Partly / 部分符合, No / 不符合, Did not get that far / 没走到这一步]
+    validations:
+      required: true
+  - type: dropdown
+    id: ease
+    attributes:
+      label: Ease of use (1 = very hard, 5 = very easy) / 易用度（1=很难，5=很容易）
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: textarea
+    id: anything_else
+    attributes:
+      label: Anything else? / 其他想说的？
+    validations:
+      required: false
