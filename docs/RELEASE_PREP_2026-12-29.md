@@ -44,3 +44,24 @@ available, with no reservation or guarantee. The name `layman` is taken.
 - [ ] After the chosen version is live, verify a clean install and both CLI
   entry points. Then switch the README install block to a tested pipx or uvx
   one-liner using `layman-codex`, pinning the exact version for an RC.
+
+## Update · 2027-01-01
+
+Owner reordered the queue: clear backlog first, real-user testing last.
+Done in the dependency-cleanup PR:
+
+- Dependabot #11 (GitHub Actions pins) and #12 (Python dev pins) bumps
+  applied on top of current `main`; both PRs closed as superseded.
+- Pillow advisory GHSA-rr9w-vmjp-9cg9 affects `<=13.0.0` and 13.0.0 is the
+  latest release, so no patched pin exists. Pillow was only used by
+  `scripts/build-demo-gif.py`; it was removed from the dev extra (manual
+  install documented in the script) so the dependency graph carries no
+  known-vulnerable package. Re-add a fixed pin when upstream ships one.
+- PyPI: `layman-codex` still has no distribution on PyPI (checked
+  2027-01-01), so the name still appears available, unreserved. Wheel and
+  sdist build cleanly. `.github/workflows/publish-pypi.yml` is ready for
+  Trusted Publishing. The only remaining step is the owner's one-time PyPI
+  pending-publisher setup (project `layman-codex`, owner
+  `Drippinblood333`, repo `layman`, workflow `publish-pypi.yml`,
+  environment `pypi`); then run the workflow or push the `v1.0.0` tag.
+  Nothing has been published to PyPI yet.

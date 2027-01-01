@@ -33,18 +33,19 @@ def test_locked_certificate_bundle_includes_emsign_security_fix():
     assert Version(locked["certifi"]) >= Version("2026.10.19")
 
 
-def test_demo_imaging_dependency_uses_security_fixed_release():
+def test_demo_imaging_dependency_stays_out_of_dependency_graph():
+    # GHSA-rr9w-vmjp-9cg9 affects Pillow <=13.0.0 and 13.0.0 is the latest
+    # release, so there is no patched pin to move to. Pillow is only used by
+    # scripts/build-demo-gif.py; it stays out of runtime and dev dependencies
+    # until a fixed release exists, and the script documents manual install.
     project = tomllib.loads((ROOT / "services/layman-router/pyproject.toml").read_text(encoding="utf-8"))
-    dependencies = project["project"]["optional-dependencies"]["dev"]
-    pillow = next(Requirement(item) for item in dependencies if Requirement(item).name.lower() == "pillow")
-    pins = list(pillow.specifier)
-    assert len(pins) == 1 and pins[0].operator == "=="
-    assert Version(pins[0].version) >= Version("13.0.0")
-    assert all(Requirement(item).name.lower() != "pillow" for item in project["project"]["dependencies"])
+    for group in (project["project"]["dependencies"],
+                  project["project"]["optional-dependencies"]["dev"]):
+        assert all(Requirement(item).name.lower() != "pillow" for item in group)
 
 
 def test_demo_gif_generation_with_pinned_imaging_library(monkeypatch, tmp_path):
-    from PIL import Image
+    Image = pytest.importorskip("PIL.Image")
 
     spec = importlib.util.spec_from_file_location("layman_test_demo", ROOT / "scripts/build-demo-gif.py")
     assert spec is not None and spec.loader is not None
@@ -379,7 +380,7 @@ def test_docker_build_uses_repository_context_and_includes_plugin_sources():
 
 def assert_quality_tool_pins(dependencies):
     requirements = [Requirement(item) for item in dependencies]
-    for name in ("pytest", "pytest-asyncio", "pillow", "ruff", "bandit", "pip-audit"):
+    for name in ("pytest", "pytest-asyncio", "ruff", "bandit", "pip-audit"):
         matching = [item for item in requirements if item.name.lower() == name]
         assert len(matching) == 1, f"{name} must have exactly one dev requirement"
         requirement = matching[0]
@@ -450,7 +451,7 @@ def test_build_tool_pins_match_workflow_and_artifact_inventory():
 @pytest.mark.parametrize("ruff_requirement", ["ruff==0.16.8", "ruff==0.17.0"])
 def test_quality_pin_contract_accepts_reviewable_version_updates(ruff_requirement):
     assert_quality_tool_pins([
-        "pytest==9.1.1", "pytest-asyncio==1.4.0", "Pillow==12.3.0",
+        "pytest==9.1.1", "pytest-asyncio==1.4.0",
         ruff_requirement, "bandit==1.9.4", "pip-audit==2.10.1",
     ])
 
@@ -464,7 +465,7 @@ def test_quality_pin_contract_accepts_reviewable_version_updates(ruff_requiremen
 def test_quality_pin_contract_rejects_unpinned_or_ambiguous_tools(ruff_requirements):
     with pytest.raises(AssertionError):
         assert_quality_tool_pins([
-            "pytest==9.1.1", "pytest-asyncio==1.4.0", "Pillow==12.3.0",
+            "pytest==9.1.1", "pytest-asyncio==1.4.0",
             *ruff_requirements, "bandit==1.9.4", "pip-audit==2.10.1",
         ])
 
