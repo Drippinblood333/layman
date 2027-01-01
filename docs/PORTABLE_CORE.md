@@ -13,7 +13,7 @@
 
 ## 安装与限制
 
-**两个清单都尚未在真实的 Claude Code 或 Gemini CLI 安装环境中验证。** 以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
+**验证状态（2027-01-02）：** Gemini CLI 扩展已在真实 Gemini CLI 0.71.1 中通过官方 `extensions validate`、真实安装并启用，MCP 的 `plan` 工具已用本地源码路径真跑通；但会话内模型调用因测试账号 OAuth 过期、API key 免费层不可用（403）未能完成，待账号重新授权后补测。Claude Code 插件清单已按官方文档结构核对，尚未在真实 Claude Code 中安装。以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
 
 **PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-codex layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
 
@@ -50,7 +50,7 @@ Layman clarifies an idea in plain language, scopes the first task and provides a
 
 ### Installation and limits
 
-**The manifests have not yet been verified on a real Claude Code or Gemini CLI install.** Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
+**Verification status (2027-01-02):** the Gemini CLI extension passed official `extensions validate` on a real Gemini CLI 0.71.1, was really installed and enabled, and the MCP `plan` tool ran successfully via the local source path; an in-session model call could not be completed because the test account's OAuth had expired and its API key free tier was unavailable (403), to be retested after re-authorization. The Claude Code plugin manifest was checked against the official documented structure but not yet installed in a real Claude Code. Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
 
 **PyPI publication is pending.** Both manifests reserve `uvx --from layman-codex layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
 

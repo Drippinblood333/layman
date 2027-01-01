@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -41,15 +42,30 @@ LOCK_NAMES = {
 }
 
 
+def _safe_check(check: Callable[[], bool]) -> bool:
+    try:
+        return check()
+    except OSError:
+        return False
+
+
+def _iterdir(directory: Path) -> Iterator[Path]:
+    try:
+        yield from directory.iterdir()
+    except OSError:
+        # Path.glob previously skipped unreadable nested directories.
+        return
+
+
 def _relative_markers(root: Path, names: set[str], *, parents: list[Path], directories: bool | None = None) -> list[str]:
     matches: set[Path] = set()
     for name in names:
         for candidate in (parent / name for parent in parents):
-            if not candidate.exists():
+            if not _safe_check(candidate.exists):
                 continue
-            if directories is True and not candidate.is_dir():
+            if directories is True and not _safe_check(candidate.is_dir):
                 continue
-            if directories is False and not candidate.is_file():
+            if directories is False and not _safe_check(candidate.is_file):
                 continue
             relative = candidate.relative_to(root)
             if relative.parts and relative.parts[0] in IGNORED_TOP_LEVEL:
@@ -59,7 +75,7 @@ def _relative_markers(root: Path, names: set[str], *, parents: list[Path], direc
 
 
 def _git_summary(root: Path) -> dict[str, Any]:
-    if not (root / ".git").exists():
+    if not _safe_check((root / ".git").exists):
         return {"repository": False, "branch": None, "changed_files": 0}
     try:
         branch = subprocess.run(
@@ -95,28 +111,24 @@ def inspect_project(workspace: str | Path, *, include_git: bool = True) -> dict[
     if not root.is_dir():
         raise FileNotFoundError(f"Workspace does not exist: {root}")
 
-    visible = [item for item in root.iterdir() if item.name not in IGNORED_TOP_LEVEL]
+    visible = [item for item in _iterdir(root) if item.name not in IGNORED_TOP_LEVEL]
     # Enumerate candidate parents once, pruning ignored roots before traversal.
     # Preserve the original root / */ / */*/ marker depth, not a recursive walk.
     parents = [root]
     for item in visible:
-        if item.is_dir():
+        if _safe_check(item.is_dir):
             parents.append(item)
-            try:
-                parents.extend(child for child in item.iterdir() if child.is_dir())
-            except OSError:
-                # Path.glob previously skipped unreadable nested directories.
-                continue
+            parents.extend(child for child in _iterdir(item) if _safe_check(child.is_dir))
     manifests = _relative_markers(root, MANIFEST_NAMES, parents=parents, directories=False)
     sources = _relative_markers(root, SOURCE_NAMES, parents=parents, directories=True)
     tests = _relative_markers(root, TEST_NAMES, parents=parents, directories=True)
     locks = _relative_markers(root, LOCK_NAMES, parents=parents, directories=False)
-    readme = any((root / name).is_file() for name in ("README.md", "README.rst", "README.txt"))
-    license_file = any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "COPYING"))
-    changelog = any((root / name).is_file() for name in ("CHANGELOG.md", "CHANGES.md", "HISTORY.md"))
-    security = any((root / name).is_file() for name in ("SECURITY.md", ".github/SECURITY.md"))
+    readme = any(_safe_check((root / name).is_file) for name in ("README.md", "README.rst", "README.txt"))
+    license_file = any(_safe_check((root / name).is_file) for name in ("LICENSE", "LICENSE.md", "COPYING"))
+    changelog = any(_safe_check((root / name).is_file) for name in ("CHANGELOG.md", "CHANGES.md", "HISTORY.md"))
+    security = any(_safe_check((root / name).is_file) for name in ("SECURITY.md", ".github/SECURITY.md"))
     workflows = root / ".github" / "workflows"
-    ci = workflows.is_dir() and any(path.suffix in {".yml", ".yaml"} for path in workflows.iterdir())
+    ci = _safe_check(workflows.is_dir) and any(path.suffix in {".yml", ".yaml"} for path in _iterdir(workflows))
     release_docs = sum((readme, license_file, changelog, security))
 
     if not visible:
