@@ -1,6 +1,10 @@
 # Multi-platform roadmap: one lightweight core, thin adapters
 
-**Status: direction proposal (2026-12-29), not implemented.** North star:
+**阶段 1+2 的最小版本已实现，尚未在真实的 Claude Code 或 Gemini CLI 环境中验证。两者均只推荐模型和推理强度，不会自动切换。**
+
+**Status (2027-01-01) — [Phase 1+2 minimum slice](PORTABLE_CORE.md) implemented, unverified on real Claude Code and Gemini CLI installs. Both hosts get model and reasoning effort recommendations only.**
+
+North star:
 help people clarify an idea, turn it into a good prompt, and pick the right
 model + reasoning effort — across Gemini / ChatGPT / Claude / DeepSeek and
 apps such as Antigravity, WorkBuddy and the ChatGPT app — while staying
@@ -34,9 +38,9 @@ request. Everywhere else it can recommend, and must say so.
 | --- | --- | --- | --- |
 | Codex (Plus) | `$layman-auto` skill + CLI | **True auto-select** (child process launch) | Already shipped |
 | OpenAI-compatible API | `model="auto"` router | **True auto-select** | Already shipped (Beta) |
-| DeepSeek API | Same router, new provider | **True auto-select** | OpenAI/Anthropic-format endpoints; thinking effort low/high/max; needs API key + pricing table |
-| Claude Code | Plugin (skill + MCP), marketplace | Recommend; subagents can pin a model | Cannot switch the host session's model |
-| Gemini CLI | Extension (skill + MCP + commands) | Recommend; subagents can pin a model | `gemini extensions install <github-url>` |
+| DeepSeek API | Same router, proposed provider | Planned auto-select (Phase 5) | OpenAI/Anthropic-format endpoints; thinking effort low/high/max; needs API key + pricing table |
+| Claude Code | Local plugin (skill + MCP) | Recommend only | [Session install](PORTABLE_CORE.md#claude-code-plugin) |
+| Gemini CLI | Local extension (GEMINI.md + MCP) | Recommend only | [Local install](PORTABLE_CORE.md#gemini-cli-extension) |
 | Antigravity | `.agents/skills/` + MCP config | Recommend only | Directory auto-discovery, no plugin manifest |
 | WorkBuddy | Skill package + MCP (`~/.workbuddy/`) | Recommend only | Has built-in Auto routing — don't fight it; value = clarify/prompt/evidence for non-developers |
 | ChatGPT app | Remote MCP plugin | Recommend only | Needs hosted/tunneled HTTPS MCP, plan/admin limits; cannot switch ChatGPT's model |

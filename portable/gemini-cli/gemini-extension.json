@@ -1,0 +1,12 @@
+{
+  "name": "layman",
+  "version": "1.0.0",
+  "description": "梳理想法，生成提示词。仅推荐模型和推理强度，不自动切换。PyPI 尚未发布，MCP 请用 GitHub 发行包或源码。 Clarify ideas and draft prompts. Model and reasoning effort recommendations only. PyPI pending. Use a GitHub Release or source for MCP.",
+  "mcpServers": {
+    "layman": {
+      "command": "uvx",
+      "args": ["--from", "layman-codex", "layman", "mcp-server"]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
