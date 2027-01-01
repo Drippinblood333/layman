@@ -12,3 +12,6 @@ services/layman-router/eval-results/
 build/
 release/layman-v1.0.0/
 *.spec
+
+# local uv lockfile (not tracked)
+services/layman-router/uv.lock
