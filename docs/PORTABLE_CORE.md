@@ -15,7 +15,7 @@
 
 **两个清单都尚未在真实的 Claude Code 或 Gemini CLI 安装环境中验证。** 以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
 
-**PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-codex layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。[仓库安装说明](INSTALL.md)仍标明暂无公开版本，因此目前可使用本地源码。
+**PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-codex layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
 
 下文的“本地路径”指本仓库中 `services/layman-router` 的绝对路径。拿到并校验 GitHub Release 的 wheel 后，也可以用该 `.whl` 文件的绝对路径。只替换 `--from` 后的一个字符串，保留引号。修改后的 `args` 数组示例如下。
 
@@ -52,7 +52,7 @@ Layman clarifies an idea in plain language, scopes the first task and provides a
 
 **The manifests have not yet been verified on a real Claude Code or Gemini CLI install.** Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
 
-**PyPI publication is pending.** Both manifests reserve `uvx --from layman-codex layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. The [installation guide](INSTALL.md) still lists no public release, so you can use the source checkout today.
+**PyPI publication is pending.** Both manifests reserve `uvx --from layman-codex layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
 
 Use the absolute path to this checkout's `services/layman-router` directory below. If you have a verified GitHub Release wheel, you can use the absolute path to that `.whl` instead. Replace only the quoted value after `--from`. For example, the edited argument list might look like this.
 
