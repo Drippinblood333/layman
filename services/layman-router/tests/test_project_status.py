@@ -62,6 +62,23 @@ def test_marker_depth_and_nested_project_evidence_are_preserved(tmp_path):
     assert evidence["lockfiles"] == ["services/api/requirements.lock"]
 
 
+def test_unreadable_subdirectory_is_skipped(tmp_path: Path):
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        pytest.skip("Root can bypass directory permissions")
+    (tmp_path / "pyproject.toml").touch()
+    private = tmp_path / ".stagged-uploads"
+    private.mkdir()
+    (private / "go.mod").touch()
+    private.chmod(0)
+    try:
+        if os.access(private, os.X_OK):
+            pytest.skip("chmod did not restrict directory traversal")
+        result = inspect_project(tmp_path)
+    finally:
+        private.chmod(0o700)
+    assert result["evidence"]["manifests"] == ["pyproject.toml"]
+
+
 def test_source_without_tests_is_building_stage(tmp_path: Path):
     (tmp_path / "pyproject.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
     (tmp_path / "src").mkdir()
