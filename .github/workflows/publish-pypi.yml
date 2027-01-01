@@ -1,0 +1,36 @@
+name: Publish to PyPI
+
+# Trusted Publishing (OIDC) — no API token stored in this repository.
+# One-time owner setup on PyPI (https://pypi.org/manage/account/publishing/):
+# add a pending publisher for project "layman-codex" with owner
+# "Drippinblood333", repository "layman", workflow "publish-pypi.yml",
+# environment "pypi". After that, run this workflow manually or push the
+# v1.0.0 tag and the package publishes with no further steps.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/layman-codex
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build==1.6.1
+      - run: python -m build --wheel --sdist --outdir dist services/layman-router
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

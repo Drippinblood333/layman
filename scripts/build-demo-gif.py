@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Requires Pillow, installed manually (not a project dependency):
+#   pip install "Pillow>=13.0.0"
+# Pillow was removed from the dev extra on 2027-01-01: advisory
+# GHSA-rr9w-vmjp-9cg9 affects <=13.0.0 with no patched release yet.
 from __future__ import annotations
 
 from pathlib import Path
