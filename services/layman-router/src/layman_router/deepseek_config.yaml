@@ -1,0 +1,46 @@
+listen_host: 127.0.0.1
+listen_port: 8787
+upstream_base_url: https://api.deepseek.com
+database_path: ~/.layman/usage.sqlite3
+admin_token_env: LAYMAN_ROUTER_ADMIN_TOKEN
+admin_allow_non_loopback: false
+dashboard_enabled: true
+demo_mode: false
+telemetry_retention_days: 90
+upstream_timeout_seconds: 120
+# Estimates always use peak rates in USD per million tokens. Off-peak rates are half.
+price_version: "deepseek-peak-2027-01-02"
+# Tier mapping uses heuristic-v1 (uncalibrated).
+tiers:
+  fast:
+    model: deepseek-flash
+    reasoning_effort: none
+    verbosity: low
+    max_output_tokens: 800
+    pricing:
+      input_per_million: 0.30
+      cached_input_per_million: 0.006
+      output_per_million: 1.20
+  balanced:
+    model: deepseek-flash
+    reasoning_effort: high
+    verbosity: low
+    max_output_tokens: 1500
+    pricing:
+      input_per_million: 0.30
+      cached_input_per_million: 0.006
+      output_per_million: 1.20
+  deep:
+    model: deepseek-v4-pro
+    reasoning_effort: max
+    verbosity: medium
+    max_output_tokens: 2500
+    pricing:
+      input_per_million: 1.32
+      cached_input_per_million: 0.044
+      output_per_million: 3.96
+projects:
+  default:
+    default_quality: standard
+    default_budget: medium
+    rules: {}

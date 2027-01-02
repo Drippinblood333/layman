@@ -54,9 +54,9 @@ def main() -> int:
     output.mkdir(parents=True)
 
     sources = [
-        release / f"layman-codex-plugin-{VERSION}.zip",
-        one_match(release, f"python/layman_codex-{VERSION}-*.whl"),
-        one_match(release, f"python/layman_codex-{VERSION}.tar.gz"),
+        release / f"layman-agent-plugin-{VERSION}.zip",
+        one_match(release, f"python/layman_agent-{VERSION}-*.whl"),
+        one_match(release, f"python/layman_agent-{VERSION}.tar.gz"),
         release / "legacy" / "layman-skill-v1.zip",
         release / "legacy" / "layman-skill-v1.zip.sha256",
         release / "sbom.cdx.json",

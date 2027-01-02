@@ -2,7 +2,7 @@ name: Publish to PyPI
 
 # Trusted Publishing (OIDC) — no API token stored in this repository.
 # One-time owner setup on PyPI (https://pypi.org/manage/account/publishing/):
-# add a pending publisher for project "layman-codex" with owner
+# add a pending publisher for project "layman-agent" with owner
 # "Drippinblood333", repository "layman", workflow "publish-pypi.yml",
 # environment "pypi". After that, run this workflow manually or push the
 # v1.0.0 tag and the package publishes with no further steps.
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment:
       name: pypi
-      url: https://pypi.org/p/layman-codex
+      url: https://pypi.org/p/layman-agent
     permissions:
       id-token: write
     steps:

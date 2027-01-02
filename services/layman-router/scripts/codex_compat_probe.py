@@ -69,7 +69,7 @@ def main() -> int:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        with tempfile.TemporaryDirectory(prefix="layman-codex-probe-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="layman-agent-probe-") as temporary:
             home = Path(temporary)
             (home / "config.toml").write_text(
                 'model = "auto"\nmodel_provider = "layman-probe"\n'

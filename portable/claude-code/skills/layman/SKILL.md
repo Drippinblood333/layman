@@ -31,6 +31,8 @@ Write a self-contained prompt in one fenced block. Include the concrete outcome,
 优先采用 `plan` 返回的建议。没有 MCP 时按下表估计。只推荐一档，解释原因，注明不会切换当前会话。
 Use the route from `plan` when available. Otherwise estimate from these defaults. Recommend one tier with a reason. Say the session stays unchanged. The host may offer different models.
 
+档位映射采用未校准的启发式规则。 / Tier mapping uses heuristic-v1 (uncalibrated).
+
 | 档位 / Tier | 参考模型 / Model | 推理强度 / Effort | 适用任务 / Example |
 | --- | --- | --- | --- |
 | fast | GPT-6 Luna | low | 小幅文字修改 / Small wording change |

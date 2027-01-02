@@ -31,7 +31,15 @@ def upstream_identity_sha256(config: RouterConfig) -> str:
 
 
 def load_config(path: str | Path | None = None) -> RouterConfig:
-    configured = path or os.getenv("LAYMAN_ROUTER_CONFIG") or (REPO_CONFIG_PATH if REPO_CONFIG_PATH.exists() else BUNDLED_CONFIG_PATH)
+    configured = path or os.getenv("LAYMAN_ROUTER_CONFIG")
+    if not configured:
+        preset = os.getenv("LAYMAN_ROUTER_PRESET")
+        if preset is None:
+            configured = REPO_CONFIG_PATH if REPO_CONFIG_PATH.exists() else BUNDLED_CONFIG_PATH
+        elif preset == "deepseek":
+            configured = BUNDLED_CONFIG_PATH.with_name("deepseek_config.yaml")
+        else:
+            raise ValueError(f"Unknown LAYMAN_ROUTER_PRESET {preset!r}. Use 'deepseek' or unset it for defaults.")
     config_path = Path(configured).expanduser().resolve()
     data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):

@@ -2,7 +2,7 @@
   "mcpServers": {
     "layman": {
       "command": "uvx",
-      "args": ["--from", "layman-codex", "layman", "mcp-server"]
+      "args": ["--from", "layman-agent", "layman", "mcp-server"]
     }
   }
 }

@@ -39,7 +39,7 @@ def main() -> int:
         [sys.executable, "-m", "build", str(ROOT / "services" / "layman-router"), "--outdir", str(python_packages)],
         check=True,
     )
-    plugin_zip = output / f"layman-codex-plugin-{VERSION}.zip"
+    plugin_zip = output / f"layman-agent-plugin-{VERSION}.zip"
     with zipfile.ZipFile(plugin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in sorted((ROOT / "plugins" / "layman").rglob("*")):
             if path.is_file():
