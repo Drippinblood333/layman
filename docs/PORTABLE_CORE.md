@@ -32,9 +32,9 @@ Layman 用大白话梳理想法，划定第一个任务的范围，给出可复�
 
 以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
 
-**PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-agent layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
+**PyPI 已发布**（[layman-agent](https://pypi.org/project/layman-agent/) 1.0.0）：两个清单的 `uvx --from layman-agent layman mcp-server` 可直接使用，无需改本地路径。也可以用 [GitHub Releases](https://github.com/Drippinblood333/layman/releases) 发行包或本地源码。
 
-下文的“本地路径”指本仓库中 `services/layman-router` 的绝对路径。拿到并校验 GitHub Release 的 wheel 后，也可以用该 `.whl` 文件的绝对路径。只替换 `--from` 后的一个字符串，保留引号。修改后的 `args` 数组示例如下。
+如需用本地源码，把清单里 `--from` 后的 `layman-agent` 换成本地路径即可。“本地路径”指本仓库中 `services/layman-router` 的绝对路径。拿到并校验 GitHub Release 的 wheel 后，也可以用该 `.whl` 文件的绝对路径。只替换 `--from` 后的一个字符串，保留引号。修改后的 `args` 数组示例如下。
 
 ```json
 ["--from", "/home/me/layman/services/layman-router", "layman", "mcp-server"]
@@ -42,12 +42,12 @@ Layman 用大白话梳理想法，划定第一个任务的范围，给出可复�
 
 ### Claude Code 插件
 
-1. 在本地 [`.mcp.json`](../portable/claude-code/.mcp.json) 中将 `layman-agent` 替换为上述本地路径。只用技能时，改为移除这个文件。
+1. 默认直接用 PyPI 包，无需改动。只用技能时，移除本地 [`.mcp.json`](../portable/claude-code/.mcp.json)。
 2. 运行 `claude --plugin-dir ./portable/claude-code`，为本次会话[加载本地插件](https://code.claude.com/docs/en/plugins/overview)。下次启动时仍需该参数。
 
 ### Gemini CLI 扩展
 
-1. 在本地 [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json) 中将 `layman-agent` 替换为上述本地路径。只用 [GEMINI.md](../portable/gemini-cli/GEMINI.md) 时，改为删除整个 `mcpServers` 字段。
+1. 默认直接用 PyPI 包，无需改动。只用 [GEMINI.md](../portable/gemini-cli/GEMINI.md) 时，删除本地 [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json) 的整个 `mcpServers` 字段。
 2. 在终端运行 `gemini extensions install ./portable/gemini-cli`，在新会话中使用[本地扩展](https://geminicli.com/docs/extensions/reference/)。
 
 试着问：“请用 Layman 帮我规划一个记餐小工具。我想保存一顿饭，刷新后还能看到。请给出第一条提示词、模型建议和验收方法。”
@@ -86,9 +86,9 @@ The [preset](../services/layman-router/src/layman_router/deepseek_config.yaml) t
 
 Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
 
-**PyPI publication is pending.** Both manifests reserve `uvx --from layman-agent layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
+**Published on PyPI** ([layman-agent](https://pypi.org/project/layman-agent/) 1.0.0): both manifests' `uvx --from layman-agent layman mcp-server` works as-is, no local path edit needed. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) and source checkouts also work.
 
-Use the absolute path to this checkout's `services/layman-router` directory below. If you have a verified GitHub Release wheel, you can use the absolute path to that `.whl` instead. Replace only the quoted value after `--from`. For example, the edited argument list might look like this.
+To use a source checkout instead, replace `layman-agent` after `--from` with the absolute path to this checkout's `services/layman-router` directory. If you have a verified GitHub Release wheel, you can use the absolute path to that `.whl` instead. Replace only the quoted value after `--from`. For example, the edited argument list might look like this.
 
 ```json
 ["--from", "/home/me/layman/services/layman-router", "layman", "mcp-server"]
@@ -96,12 +96,12 @@ Use the absolute path to this checkout's `services/layman-router` directory belo
 
 ### Claude Code plugin
 
-1. In your local copy of [`.mcp.json`](../portable/claude-code/.mcp.json), replace `layman-agent` with the absolute path above. For the skill alone, omit this file instead.
+1. The PyPI package works by default; no edit needed. For the skill alone, omit your local copy of [`.mcp.json`](../portable/claude-code/.mcp.json).
 2. Run `claude --plugin-dir ./portable/claude-code` to [load the local plugin](https://code.claude.com/docs/en/plugins/overview) for this session. Use the flag again for future sessions.
 
 ### Gemini CLI extension
 
-1. In your local copy of [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json), replace `layman-agent` with the absolute path above. For [GEMINI.md](../portable/gemini-cli/GEMINI.md) alone, omit the entire `mcpServers` field instead.
+1. The PyPI package works by default; no edit needed. For [GEMINI.md](../portable/gemini-cli/GEMINI.md) alone, omit the entire `mcpServers` field from your local [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json).
 2. Run `gemini extensions install ./portable/gemini-cli` in a terminal and use the [local extension](https://geminicli.com/docs/extensions/reference/) in a new session.
 
 Try asking “Use Layman to plan a meal tracker. I want to save a meal and still see it after refreshing. Give me the first prompt, a model recommendation and a way to check it works.”
