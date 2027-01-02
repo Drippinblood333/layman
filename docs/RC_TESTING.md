@@ -1,4 +1,4 @@
-# Layman v1.0.0-rc.1 自助试用（约 15 分钟）/ Self-serve RC trial (~15 minutes)
+# Layman v1.0.0-rc.3 自助试用（约 15 分钟）/ Self-serve RC trial (~15 minutes)
 
 谢谢你帮忙试用！目标只有两个：装得上、用得顺。哪里卡住，就在哪里告诉我们——卡住本身就是最有价值的反馈。
 
@@ -6,31 +6,43 @@ Thanks for trying the release candidate! The only goals are: it installs, and it
 
 ## 开始前 / Before you start
 
-- 需要已安装并登录 Codex（ChatGPT 订阅）。试用会占用你自己的 Codex 订阅额度，不用付费 API，也不会产生额外费用。
+- 需要已安装并登录 Codex CLI（ChatGPT 订阅）。试用会占用你自己的 Codex 订阅额度，不用付费 API，也不会产生额外费用。
 - 不用你的私人项目，找个空目录就行。可以随时停下，不用做完。
-- You need Codex installed and signed in (ChatGPT subscription). The trial uses your own Codex subscription allowance — no paid API, no extra charges.
+- You need Codex CLI installed and signed in (ChatGPT subscription). The trial uses your own Codex subscription allowance — no paid API, no extra charges.
 - Use an empty folder, not a private project. You can stop at any point; finishing is not required.
 
 ## 第 1 步：安装 / Step 1: Install
 
-安装包在发布页（Windows / macOS / Linux 五个平台）：
-Packages are on the release page (five platforms: Windows / macOS / Linux):
+### 首选 PyPI 1.0.0 / Recommended for the trial
 
-https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.1
+有 Python 3.11+ 时，运行下面的一行命令安装 Layman。
 
-也可以一行命令装（自动下载对应平台包并校验）：
-Or install with one command (downloads the matching package and verifies it):
-
-Windows PowerShell:
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Drippinblood333/layman/main/install.ps1))) -Version v1.0.0-rc.1
-```
-
-macOS / Linux:
+With Python 3.11+, install Layman from PyPI in one command.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Drippinblood333/layman/main/install.sh | LAYMAN_VERSION=v1.0.0-rc.1 sh
+pip install layman-agent
+```
+
+然后运行 `layman setup --mode plus` 安装 Codex 插件，重启 Codex 并直接进入第 2 步。
+
+Then run `layman setup --mode plus` to install the Codex plugin. Restart Codex and skip to step 2.
+
+### 指定 GitHub 候选版 / Testing the exact GitHub release candidate
+
+要验证 [v1.0.0-rc.3 独立安装包](https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.3)，请跳过 PyPI，按系统选一条命令。脚本会下载并校验安装包，配置 Plus 模式。
+
+To test the exact [v1.0.0-rc.3 standalone build](https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.3), skip PyPI and choose one command below. The script downloads and verifies the package and sets up Plus mode.
+
+**Windows PowerShell**
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Drippinblood333/layman/main/install.ps1))) -Version v1.0.0-rc.3 -Mode plus
+```
+
+**macOS / Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Drippinblood333/layman/main/install.sh | LAYMAN_VERSION=v1.0.0-rc.3 LAYMAN_MODE=plus sh
 ```
 
 装完重启 Codex，开一个新任务。
@@ -59,8 +71,9 @@ Watch three things: does it explain the plan first, does it tell you the next st
 
 ## 第 4 步：反馈（2 分钟）/ Step 4: Feedback (2 minutes)
 
-点这个链接填表，字段很少：
-Fill in this short form:
+请在反馈表的“其他想说的”中注明安装方式（PyPI 1.0.0 或 GitHub rc.3），方便复现问题。
+
+In “Anything else?”, mention which package you tried (PyPI 1.0.0 or GitHub rc.3) so we can reproduce issues.
 
 https://github.com/Drippinblood333/layman/issues/new?template=rc-feedback.yml
 
@@ -69,7 +82,7 @@ Please do not include API keys, private prompts, personal data, or private proje
 
 ## 说明 / Notes
 
-- 这是候选版（RC），不是正式版；已知限制见发布页说明。
+- GitHub 候选版的已知限制见发布页说明。
 - 你的反馈会如实标注为“RC 异步自助试用”，不会包装成别的证据。
-- This is a release candidate, not the final release; known limitations are listed on the release page.
+- See the GitHub release page for known limitations of the candidate.
 - Your feedback is recorded honestly as an asynchronous self-serve RC trial, nothing more.

@@ -18,20 +18,19 @@ For Codex Plus child tasks, Layman **automatically picks the model and reasoning
 
 ## Install
 
-No public release or PyPI package yet. [One-line installation](docs/INSTALL.md#standalone-installation) is planned for the first release, with no Python required.
+Choose one way to use [layman-agent 1.0.0 on PyPI](https://pypi.org/project/layman-agent/) with Python 3.11+.
 
-Install from source with Git and Python 3.11+. Follow the [full Windows and macOS/Linux guide](docs/INSTALL.md#source-installation) or try the macOS/Linux quick start below.
+| Method | Command |
+| --- | --- |
+| Install in the current environment | `pip install layman-agent` |
+| Install as an isolated CLI | `pipx install layman-agent` |
+| Run once without installing globally | `uvx --from layman-agent layman` |
 
-```bash
-git clone https://github.com/Drippinblood333/layman.git
-cd layman
-python3 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r services/layman-router/requirements.lock
-.venv/bin/python -m pip install --no-deps services/layman-router
-.venv/bin/layman plan --brief
-```
+Try `layman plan --brief` or `uvx --from layman-agent layman plan --brief` and type your idea. Offline planning works without Codex, login or setup.
 
-Type your idea when prompted. Offline planning works without Codex, login, or `setup`. To try the conversation above, follow the [plugin setup steps](docs/INSTALL.md#source-installation) with Codex CLI, sign in with ChatGPT, and restart Codex.
+For the demo above, install with pip or pipx, sign in to Codex CLI with ChatGPT, run `layman setup --mode plus` and restart Codex.
+
+[GitHub v1.0.0-rc.3](https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.3) · [Standalone installation](docs/INSTALL.md#standalone-installation) · [Install from source](docs/INSTALL.md#source-installation) · [15-minute trial](docs/RC_TESTING.md)
 
 [Six-month product roadmap (中文, Dec 2026–May 2027)](docs/ROADMAP_2026-12_2027-05.md)
 
@@ -41,7 +40,7 @@ Type your idea when prompted. Offline planning works without Codex, login, or `s
 
 ## One outcome, four entry points
 
-Our goal is a lightweight way to clarify ideas, craft prompts, and choose a model and reasoning effort. See [portable platforms and verification status](docs/PORTABLE_CORE.md#english) for Claude Code, Gemini CLI, WorkBuddy, the DeepSeek API preset and manual app templates.
+Our goal is a lightweight way to clarify ideas, craft prompts, and choose a model and reasoning effort. See [portable platforms and verification status](docs/PORTABLE_CORE.md#english) for Claude Code, Gemini CLI, Antigravity, WorkBuddy, the DeepSeek API preset and manual app templates.
 
 Layman preserves your request, suggests next steps, and sets file, tool, and output budgets. It asks for clarification when it recognizes certain vague phrases.
 

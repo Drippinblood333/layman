@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parents[3]
 PORTABLE = ROOT / "portable"
 CLAUDE = PORTABLE / "claude-code"
 GEMINI = PORTABLE / "gemini-cli"
+ANTIGRAVITY = PORTABLE / "antigravity"
 SKILL = PORTABLE / "skills/layman/SKILL.md"
 CLAUDE_SKILL = CLAUDE / "skills/layman/SKILL.md"
+ANTIGRAVITY_SKILL = ANTIGRAVITY / "skills/layman/SKILL.md"
 WORKBUDDY_SKILL = PORTABLE / "workbuddy/layman/SKILL.md"
 PLUGIN = CLAUDE / ".claude-plugin/plugin.json"
 EXTENSION = GEMINI / "gemini-extension.json"
@@ -32,7 +34,9 @@ def test_portable_manifest_metadata(path):
 
 
 @pytest.mark.parametrize(
-    "path", [CLAUDE / ".mcp.json", EXTENSION], ids=["claude", "gemini"]
+    "path",
+    [CLAUDE / ".mcp.json", EXTENSION, ANTIGRAVITY / "mcp_config.json"],
+    ids=["claude", "gemini", "antigravity"],
 )
 def test_portable_mcp_launches_existing_stdio_server(path):
     manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -41,7 +45,11 @@ def test_portable_mcp_launches_existing_stdio_server(path):
     assert server["args"] == ["--from", "layman-agent", "layman", "mcp-server"]
 
 
-@pytest.mark.parametrize("path", [SKILL, WORKBUDDY_SKILL], ids=["skill", "workbuddy"])
+@pytest.mark.parametrize(
+    "path",
+    [SKILL, WORKBUDDY_SKILL, ANTIGRAVITY_SKILL],
+    ids=["skill", "workbuddy", "antigravity"],
+)
 def test_portable_skill_frontmatter(path):
     text = path.read_text(encoding="utf-8")
     assert text.startswith("---\n")
@@ -75,7 +83,9 @@ def test_claude_skill_matches_portable_skill():
 
 
 @pytest.mark.parametrize(
-    "path", [SKILL, GEMINI / "GEMINI.md", WORKBUDDY_SKILL], ids=["skill", "gemini", "workbuddy"]
+    "path",
+    [SKILL, GEMINI / "GEMINI.md", WORKBUDDY_SKILL, ANTIGRAVITY_SKILL],
+    ids=["skill", "gemini", "workbuddy", "antigravity"],
 )
 def test_portable_recommendation_tiers(path):
     text = path.read_text(encoding="utf-8")
