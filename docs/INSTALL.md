@@ -2,23 +2,37 @@
 
 Layman has two user modes. Every user receives `$layman` and `$layman-status`. ChatGPT users can use the Experimental `$layman-auto` one-task launcher. OpenAI API users additionally receive the local `model="auto"` Responses proxy. A ChatGPT subscription cannot authenticate the API proxy.
 
-No public Layman release exists yet. Until a verified GitHub release is published, the one-line commands below intentionally have no installable target; contributors should use [source installation](#source-installation).
+## PyPI installation
+
+Choose one option for [layman-agent 1.0.0](https://pypi.org/project/layman-agent/) (Python 3.11+).
+
+| Method | Command |
+| --- | --- |
+| pip in your current environment | `pip install layman-agent` |
+| pipx in an isolated environment | `pipx install layman-agent` |
+| uvx for a one-off run | `uvx --from layman-agent layman` |
+
+For an offline plan, run `layman plan --brief` after installing with pip or pipx, or run `uvx --from layman-agent layman plan --brief` directly.
+
+For the Codex plugin, install with pip or pipx and keep that environment available. Sign in to Codex CLI with ChatGPT, run `layman setup --mode plus`, then restart Codex and open a new task. See the [15-minute trial](RC_TESTING.md) or [API mode](#openai-api-mode).
 
 ## Standalone installation
 
-Windows PowerShell:
+The [GitHub v1.0.0-rc.3 release](https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.3) has 21 assets. To install without Python, use the command for your platform with the explicit tag. GitHub's `latest` endpoint excludes prereleases.
+
+**Windows PowerShell**
 
 ```powershell
-irm https://raw.githubusercontent.com/Drippinblood333/layman/main/install.ps1 | iex
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Drippinblood333/layman/main/install.ps1))) -Version v1.0.0-rc.3
 ```
 
-macOS or Linux:
+**macOS or Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Drippinblood333/layman/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Drippinblood333/layman/main/install.sh | LAYMAN_VERSION=v1.0.0-rc.3 sh
 ```
 
-The installer downloads the matching release artifact and `SHA256SUMS.txt`, verifies the archive before extraction, adds the executable to the user path, installs the bundled local Codex plugin marketplace, and runs `layman setup --mode auto`. It never enables API routing without an API key. Code signing is not claimed for the first release candidate. Restart Codex and open a new task after installation so the plugin and updated path are loaded.
+The installer downloads the matching release artifact and `SHA256SUMS.txt`, verifies the archive before extraction, adds the executable to the user path, installs the bundled local Codex plugin marketplace, and runs `layman setup --mode auto`. It never enables API routing without an API key. The checksum check does not verify a code signature. Restart Codex and open a new task after installation so the plugin and updated path are loaded.
 
 Installers also retain `THIRD_PARTY_LICENSES/`, third-party notices and the build,
 runtime and component inventories. Missing required package files stop installation
@@ -28,16 +42,6 @@ in `%LOCALAPPDATA%\Layman\bin`; macOS/Linux use
 names out of the shared executable directory. They are installer-managed records,
 not `LAYMAN_HOME` user data; `layman uninstall --purge-data` does not delete them.
 Upgrades preserve older notice files rather than recursively clearing the directory.
-
-Release-candidate testers must target the exact prerelease tag because GitHub's `latest` endpoint excludes prereleases:
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Drippinblood333/layman/main/install.ps1))) -Version v1.0.0-rc.1
-```
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Drippinblood333/layman/main/install.sh | LAYMAN_VERSION=v1.0.0-rc.1 sh
-```
 
 ## ChatGPT Plus mode
 
@@ -180,10 +184,8 @@ transactional-install guarantee.
 
 ## Source installation
 
-Until a standalone release is available, use the source checkout with Python
-3.11 or newer and Git installed. Ordinary use needs only the locked runtime
-dependencies, not the test, audit or packaging tools. This is the currently
-available install path, not the unavailable release installer above.
+To install from source, use Git and Python 3.11 or newer. Ordinary use needs only
+the locked runtime dependencies. Test, audit and packaging tools are optional.
 
 Offline planning works without Codex CLI, ChatGPT login, API keys or `setup`.
 The offline CLI does not preload the API server; `serve` and `demo` load it when

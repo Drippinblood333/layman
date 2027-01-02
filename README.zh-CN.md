@@ -18,20 +18,19 @@
 
 ## 安装
 
-目前还没有公开发布版，也没有上架 PyPI。首个发布版计划支持[一条命令安装](docs/INSTALL.md#standalone-installation)，无需另装 Python。
+使用 Python 3.11+，从 [PyPI 获取 layman-agent 1.0.0](https://pypi.org/project/layman-agent/)，以下三种方式任选一种。
 
-从源码安装需要 Git 和 Python 3.11+。请参阅 [Windows 和 macOS/Linux 完整安装指南](docs/INSTALL.md#source-installation)，或在 macOS/Linux 上直接运行以下命令。
+| 方式 | 命令 |
+| --- | --- |
+| 安装到当前环境 | `pip install layman-agent` |
+| 安装到独立环境 | `pipx install layman-agent` |
+| 临时运行，无需全局安装 | `uvx --from layman-agent layman` |
 
-```bash
-git clone https://github.com/Drippinblood333/layman.git
-cd layman
-python3 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r services/layman-router/requirements.lock
-.venv/bin/python -m pip install --no-deps services/layman-router
-.venv/bin/layman plan --brief
-```
+运行 `layman plan --brief` 或 `uvx --from layman-agent layman plan --brief`，按提示输入想法即可离线查看计划，无需安装 Codex、登录或运行 `setup`。
 
-按提示输入你的想法即可离线查看计划，无需安装 Codex、登录或运行 `setup`。要体验上面的对话，请先安装 Codex CLI，按[指南配置插件](docs/INSTALL.md#source-installation)，用 ChatGPT 账号登录并重启 Codex。
+要体验上面的对话，请用 pip 或 pipx 安装 Layman，用 ChatGPT 账号登录 Codex CLI，运行 `layman setup --mode plus`，再重启 Codex。
+
+[GitHub v1.0.0-rc.3](https://github.com/Drippinblood333/layman/releases/tag/v1.0.0-rc.3) · [独立安装包](docs/INSTALL.md#standalone-installation) · [源码安装](docs/INSTALL.md#source-installation) · [15 分钟自助试用](docs/RC_TESTING.md)
 
 [半年产品规划（2026 年 12 月至 2027 年 5 月）](docs/ROADMAP_2026-12_2027-05.md)
 
@@ -41,7 +40,7 @@ python3 -m venv .venv
 
 ## 四个入口，一个结果
 
-我们希望用轻量的方式帮你理清想法、写好提示词、选好模型和推理强度。Claude Code、Gemini CLI、WorkBuddy、DeepSeek API 预设及应用手动模板见[跨平台指南与验证状态](docs/PORTABLE_CORE.md)。
+我们希望用轻量的方式帮你理清想法、写好提示词、选好模型和推理强度。Claude Code、Gemini CLI、Antigravity、WorkBuddy、DeepSeek API 预设及应用手动模板见[跨平台指南与验证状态](docs/PORTABLE_CORE.md)。
 
 Layman 会保留你的原始要求，建议下一步，设置文件、工具和输出预算，遇到能识别的含糊说法时会追问。
 
