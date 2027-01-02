@@ -32,7 +32,7 @@ Layman 用大白话梳理想法，划定第一个任务的范围，给出可复�
 
 以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
 
-**PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-codex layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
+**PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-agent layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
 
 下文的“本地路径”指本仓库中 `services/layman-router` 的绝对路径。拿到并校验 GitHub Release 的 wheel 后，也可以用该 `.whl` 文件的绝对路径。只替换 `--from` 后的一个字符串，保留引号。修改后的 `args` 数组示例如下。
 
@@ -42,12 +42,12 @@ Layman 用大白话梳理想法，划定第一个任务的范围，给出可复�
 
 ### Claude Code 插件
 
-1. 在本地 [`.mcp.json`](../portable/claude-code/.mcp.json) 中将 `layman-codex` 替换为上述本地路径。只用技能时，改为移除这个文件。
+1. 在本地 [`.mcp.json`](../portable/claude-code/.mcp.json) 中将 `layman-agent` 替换为上述本地路径。只用技能时，改为移除这个文件。
 2. 运行 `claude --plugin-dir ./portable/claude-code`，为本次会话[加载本地插件](https://code.claude.com/docs/en/plugins/overview)。下次启动时仍需该参数。
 
 ### Gemini CLI 扩展
 
-1. 在本地 [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json) 中将 `layman-codex` 替换为上述本地路径。只用 [GEMINI.md](../portable/gemini-cli/GEMINI.md) 时，改为删除整个 `mcpServers` 字段。
+1. 在本地 [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json) 中将 `layman-agent` 替换为上述本地路径。只用 [GEMINI.md](../portable/gemini-cli/GEMINI.md) 时，改为删除整个 `mcpServers` 字段。
 2. 在终端运行 `gemini extensions install ./portable/gemini-cli`，在新会话中使用[本地扩展](https://geminicli.com/docs/extensions/reference/)。
 
 试着问：“请用 Layman 帮我规划一个记餐小工具。我想保存一顿饭，刷新后还能看到。请给出第一条提示词、模型建议和验收方法。”
@@ -86,7 +86,7 @@ The [preset](../services/layman-router/src/layman_router/deepseek_config.yaml) t
 
 Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
 
-**PyPI publication is pending.** Both manifests reserve `uvx --from layman-codex layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
+**PyPI publication is pending.** Both manifests reserve `uvx --from layman-agent layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
 
 Use the absolute path to this checkout's `services/layman-router` directory below. If you have a verified GitHub Release wheel, you can use the absolute path to that `.whl` instead. Replace only the quoted value after `--from`. For example, the edited argument list might look like this.
 
@@ -96,12 +96,12 @@ Use the absolute path to this checkout's `services/layman-router` directory belo
 
 ### Claude Code plugin
 
-1. In your local copy of [`.mcp.json`](../portable/claude-code/.mcp.json), replace `layman-codex` with the absolute path above. For the skill alone, omit this file instead.
+1. In your local copy of [`.mcp.json`](../portable/claude-code/.mcp.json), replace `layman-agent` with the absolute path above. For the skill alone, omit this file instead.
 2. Run `claude --plugin-dir ./portable/claude-code` to [load the local plugin](https://code.claude.com/docs/en/plugins/overview) for this session. Use the flag again for future sessions.
 
 ### Gemini CLI extension
 
-1. In your local copy of [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json), replace `layman-codex` with the absolute path above. For [GEMINI.md](../portable/gemini-cli/GEMINI.md) alone, omit the entire `mcpServers` field instead.
+1. In your local copy of [`gemini-extension.json`](../portable/gemini-cli/gemini-extension.json), replace `layman-agent` with the absolute path above. For [GEMINI.md](../portable/gemini-cli/GEMINI.md) alone, omit the entire `mcpServers` field instead.
 2. Run `gemini extensions install ./portable/gemini-cli` in a terminal and use the [local extension](https://geminicli.com/docs/extensions/reference/) in a new session.
 
 Try asking “Use Layman to plan a meal tracker. I want to save a meal and still see it after refreshing. Give me the first prompt, a model recommendation and a way to check it works.”

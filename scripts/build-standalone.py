@@ -92,7 +92,7 @@ def main() -> int:
         for dependency in manifest["dependencies"]
     }
     expected_distributions.update(
-        {"layman-codex": VERSION, "pyinstaller": PYINSTALLER_VERSION}
+        {"layman-agent": VERSION, "pyinstaller": PYINSTALLER_VERSION}
     )
     bundle_audit = validate_embedded_distributions(
         work / "work" / "layman" / "Analysis-00.toc",

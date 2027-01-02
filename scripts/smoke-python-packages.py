@@ -130,8 +130,8 @@ def main() -> int:
     args = parser.parse_args()
     packages = args.packages.resolve()
     artifacts = [
-        one_artifact(packages, "layman_codex-*.whl"),
-        one_artifact(packages, "layman_codex-*.tar.gz"),
+        one_artifact(packages, "layman_agent-*.whl"),
+        one_artifact(packages, "layman_agent-*.tar.gz"),
     ]
     expected = expected_bundle()
     results = [smoke(artifact, expected) for artifact in artifacts]

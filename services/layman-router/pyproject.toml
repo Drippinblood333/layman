@@ -3,7 +3,7 @@ requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "layman-codex"
+name = "layman-agent"
 version = "1.0.0"
 description = "An optimization and execution layer for easier, less wasteful, and more reliable Codex development"
 readme = "README.md"

@@ -38,7 +38,7 @@ def test_portable_mcp_launches_existing_stdio_server(path):
     manifest = json.loads(path.read_text(encoding="utf-8"))
     server = manifest["mcpServers"]["layman"]
     assert server["command"] == "uvx"
-    assert server["args"] == ["--from", "layman-codex", "layman", "mcp-server"]
+    assert server["args"] == ["--from", "layman-agent", "layman", "mcp-server"]
 
 
 @pytest.mark.parametrize("path", [SKILL, WORKBUDDY_SKILL], ids=["skill", "workbuddy"])

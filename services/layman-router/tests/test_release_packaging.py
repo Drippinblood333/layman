@@ -137,7 +137,7 @@ def fake_runtime_compliance(lock_content: bytes | None = None) -> tuple[bytes, b
     lock_digest = hashlib.sha256(lock_content).hexdigest()
     manifest = {
         "schema_version": 1,
-        "component": {"name": "layman-codex", "version": "1.0.0"},
+        "component": {"name": "layman-agent", "version": "1.0.0"},
         "lock": {
             "path": "services/layman-router/requirements.lock",
             "sha256": lock_digest,
@@ -231,7 +231,7 @@ def fake_bundle_audit(
     }
     versions.update(
         {
-            "layman-codex": "1.0.0",
+            "layman-agent": "1.0.0",
             "pyinstaller": inventory.PYINSTALLER_VERSION,
         }
     )
@@ -825,9 +825,9 @@ def test_staged_release_assets_are_flat_and_match_checksums(tmp_path: Path):
     (release / "python").mkdir(parents=True)
     (release / "legacy").mkdir()
     files = {
-        release / "layman-codex-plugin-1.0.0.zip": b"plugin",
-        release / "python" / "layman_codex-1.0.0-py3-none-any.whl": b"wheel",
-        release / "python" / "layman_codex-1.0.0.tar.gz": b"sdist",
+        release / "layman-agent-plugin-1.0.0.zip": b"plugin",
+        release / "python" / "layman_agent-1.0.0-py3-none-any.whl": b"wheel",
+        release / "python" / "layman_agent-1.0.0.tar.gz": b"sdist",
         release / "legacy" / "layman-skill-v1.zip": b"legacy",
         release / "legacy" / "layman-skill-v1.zip.sha256": b"legacy-checksum",
         release / "sbom.cdx.json": sbom_content,

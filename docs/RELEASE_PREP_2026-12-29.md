@@ -8,7 +8,7 @@
 
 ## Evidence so far
 
-On 2026-12-29 the PM built the `layman-codex` 1.0.0 wheel and sdist locally,
+On 2026-12-29 the PM built the `layman-agent` 1.0.0 wheel and sdist locally,
 installed into a clean virtual environment and verified `layman --help` and
 `layman doctor`. Doctor exited 0 with the expected missing API key and offline
 status. This covers local packaging and CLI startup only.
@@ -32,7 +32,7 @@ status. This covers local packaging and CLI startup only.
 
 ## Optional second step · PyPI
 
-The PM's 2026-12-29 lookup returned HTTP 404 for `layman-codex`. It appears
+The PM's 2026-12-29 lookup returned HTTP 404 for `layman-agent`. It appears
 available, with no reservation or guarantee. The name `layman` is taken.
 
 - [ ] Owner decides whether to distribute on PyPI and whether to publish an RC.
@@ -43,7 +43,7 @@ available, with no reservation or guarantee. The name `layman` is taken.
   and a dedicated publishing workflow. There is currently no PyPI publish job.
 - [ ] After the chosen version is live, verify a clean install and both CLI
   entry points. Then switch the README install block to a tested pipx or uvx
-  one-liner using `layman-codex`, pinning the exact version for an RC.
+  one-liner using `layman-agent`, pinning the exact version for an RC.
 
 ## Update · 2027-01-01
 
@@ -57,11 +57,11 @@ Done in the dependency-cleanup PR:
   `scripts/build-demo-gif.py`; it was removed from the dev extra (manual
   install documented in the script) so the dependency graph carries no
   known-vulnerable package. Re-add a fixed pin when upstream ships one.
-- PyPI: `layman-codex` still has no distribution on PyPI (checked
+- PyPI: `layman-agent` still has no distribution on PyPI (checked
   2027-01-01), so the name still appears available, unreserved. Wheel and
   sdist build cleanly. `.github/workflows/publish-pypi.yml` is ready for
   Trusted Publishing. The only remaining step is the owner's one-time PyPI
-  pending-publisher setup (project `layman-codex`, owner
+  pending-publisher setup (project `layman-agent`, owner
   `Drippinblood333`, repo `layman`, workflow `publish-pypi.yml`,
   environment `pypi`); then run the workflow or push the `v1.0.0` tag.
   Nothing has been published to PyPI yet.

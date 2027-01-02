@@ -484,7 +484,7 @@ def build_runtime_manifest(lock_path: Path, project_version: str = VERSION) -> d
         )
     return {
         "schema_version": 1,
-        "component": {"name": "layman-codex", "version": project_version},
+        "component": {"name": "layman-agent", "version": project_version},
         "lock": {
             "path": "services/layman-router/requirements.lock",
             "sha256": digest(lock_path),
@@ -651,7 +651,7 @@ def validate_runtime_manifest(lock_path: Path, manifest: Mapping[str, Any]) -> N
     locked = dict(locked_items)
     if manifest.get("schema_version") != 1:
         raise RuntimeError("runtime dependency manifest schema_version must be 1")
-    if manifest.get("component") != {"name": "layman-codex", "version": VERSION}:
+    if manifest.get("component") != {"name": "layman-agent", "version": VERSION}:
         raise RuntimeError("runtime dependency manifest has an unexpected component identity")
     lock = manifest.get("lock")
     if not isinstance(lock, dict) or lock.get("sha256") != digest(lock_path):
@@ -813,7 +813,7 @@ def validate_bundle_audit(
         canonical_name(dependency["name"]): str(dependency["version"])
         for dependency in manifest["dependencies"]
     }
-    expected.update({"layman-codex": VERSION, "pyinstaller": PYINSTALLER_VERSION})
+    expected.update({"layman-agent": VERSION, "pyinstaller": PYINSTALLER_VERSION})
     distributions = audit.get("distributions")
     if not isinstance(distributions, list):
         raise RuntimeError("standalone bundle audit distributions must be a list")  # noqa: TRY004 - preserve release validation errors.
@@ -1000,7 +1000,7 @@ def validate_platform_archives(
                 )
             allowed_embedded = {
                 *(dependency["name"] for dependency in manifest["dependencies"]),
-                "layman-codex",
+                "layman-agent",
                 "pyinstaller",
             }
             unexpected_embedded = set(embedded) - allowed_embedded
