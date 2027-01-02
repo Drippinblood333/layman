@@ -14,7 +14,7 @@
 > **Codex** · Built the page and tested it in a browser.<br>
 > **Layman** · After saving “Noodles” and refreshing, I saw “Noodles” exactly once on today's list. Other browsers are untested.
 
-Layman **automatically picks the model and reasoning effort** for each task — Fast (GPT-6 Luna/low), Balanced (GPT-6.2 Sol/medium), or Deep (GPT-6.3 Astra/high).
+For Codex Plus child tasks, Layman **automatically picks the model and reasoning effort** using `heuristic-v1` (uncalibrated). The defaults are Fast (GPT-6 Luna/low), Balanced (GPT-6.2 Sol/medium) and Deep (GPT-6.3 Astra/high).
 
 ## Install
 
@@ -41,7 +41,7 @@ Type your idea when prompted. Offline planning works without Codex, login, or `s
 
 ## One outcome, four entry points
 
-Our goal is a lightweight way to clarify ideas, craft prompts, and choose a model and reasoning effort. Support for more platforms is planned.
+Our goal is a lightweight way to clarify ideas, craft prompts, and choose a model and reasoning effort. See [portable platforms and verification status](docs/PORTABLE_CORE.md#english) for Claude Code, Gemini CLI, WorkBuddy, the DeepSeek API preset and manual app templates.
 
 Layman preserves your request, suggests next steps, and sets file, tool, and output budgets. It asks for clarification when it recognizes certain vague phrases.
 
@@ -138,7 +138,7 @@ Plus/Codex and the API proxy share the same automatic routing defaults.
 
 The Codex catalog marks `gpt-reserve` as API-supported. We found no [official API price](https://platform.openai.com/pricing/) for it on 2026-12-29, so Fast stays on Luna.
 
-Routing remains an uncalibrated heuristic pending the repository's 30-case blinded adaptive-reasoning evaluation, which requires explicit spend approval and human review.
+Routing with `heuristic-v1` remains uncalibrated pending the repository's 30-case blinded adaptive-reasoning evaluation, which requires explicit spend approval and human review.
 
 ### Repeated tool output compression (experimental, opt-in)
 

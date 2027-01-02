@@ -2,18 +2,35 @@
 
 [English](#english)
 
-在 Claude Code 和 Gemini CLI 中，Layman 用大白话梳理想法，划定第一个任务的范围，给出可复制的提示词、验收清单和停止条件。**它只推荐模型和推理强度，不会自动切换当前会话的设置。**
+Layman 用大白话梳理想法，划定第一个任务的范围，给出可复制的提示词、验收清单和停止条件。档位映射采用 `heuristic-v1`（未校准）。
 
 | 入口 | 模型和推理强度 | 作用范围 |
 | --- | --- | --- |
 | Claude Code 插件 | 仅推荐 | 用户自行选择 |
 | Gemini CLI 扩展 | 仅推荐 | 用户自行选择 |
+| [WorkBuddy 技能包](../portable/workbuddy/README.md) | 仅推荐 | 无法切换当前会话设置 |
 | Codex Plus 的 `$layman-auto` | 自动选择 | 单独启动的子任务 |
-| API 路由器的 `model="auto"` | 自动选择 | 当前 API 请求 |
+| API 路由器的 `model="auto"` | 自动选择 | 当前 API 请求，默认使用 OpenAI |
+| DeepSeek API 预设 `LAYMAN_ROUTER_PRESET=deepseek` | `model="auto"` 自动选择 | 当前 API 请求，按高峰价估算 |
+| [ChatGPT App 模板](../portable/manual/chatgpt-app.md) | 手动模式 | 复制粘贴，自行选择 |
+| [DeepSeek App 模板](../portable/manual/deepseek-app.md) | 手动模式 | 如有思考模式开关，用户自行切换 |
 
-## 安装与限制
+**验证状态（2027-01-02）**
 
-**验证状态（2027-01-02）：** Gemini CLI 扩展已在真实 Gemini CLI 0.71.1 中通过官方 `extensions validate`、真实安装并启用，MCP 的 `plan` 工具已用本地源码路径真跑通；但会话内模型调用因测试账号 OAuth 过期、API key 免费层不可用（403）未能完成，待账号重新授权后补测。Claude Code 插件清单已按官方文档结构核对，尚未在真实 Claude Code 中安装。以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
+- Gemini CLI 0.71.1 扩展已通过官方 `extensions validate`，并已实际安装和启用。MCP 的 `plan` 已通过本地源码路径运行成功。因测试账号 OAuth 过期且 API key 免费层不可用（403），会话内模型调用尚未完成。
+- Claude Code 插件清单已按官方文档核对，尚未实际安装。WorkBuddy 技能包按[官方规范](https://open.workbuddy.cn/en/docs/skill)制作，尚未在真实 WorkBuddy 中安装或测试。
+- Codex Plus 子任务已有[执行记录](PLUS_CALIBRATION_2026-10-09.md)。API 路由仍处于 Beta 阶段。DeepSeek 预设仅通过模拟测试，未调用真实 API。
+- 两个 App 仅提供[手动模板](../portable/manual/README.md)。Layman 不在应用内运行，不会自动切换设置。
+
+## DeepSeek API 预设
+
+在路由器进程中设置 `LAYMAN_ROUTER_PRESET=deepseek`，向路由器发送 `model="auto"` 请求。显式配置路径和 `LAYMAN_ROUTER_CONFIG` 优先于预设。路由器会转发请求的授权头，请使用对应上游的密钥。
+
+[预设](../services/layman-router/src/layman_router/deepseek_config.yaml)使用 [DeepSeek Responses API](https://api-docs.deepseek.com/api/create-response/)。按 `heuristic-v1`（未校准），fast 和 balanced 都用 `deepseek-flash`，推理强度分别为 `none`（关闭思考）和 `high`。deep 用 `deepseek-v4-pro` 和 `max`。费用始终按[高峰价](https://api-docs.deepseek.com/quick_start/pricing)估算，非高峰价为其一半。
+
+## Claude Code 和 Gemini CLI 安装与限制
+
+以下操作从包含 `portable/` 的仓库根目录开始。使用 MCP 时，宿主需要能找到 `uvx`。无需启动后台服务。
 
 **PyPI 尚未发布。** 两个清单都预留了 `uvx --from layman-codex layman mcp-server`，现在请勿直接使用这个包名。当前的发行包安装渠道是 [GitHub Releases](https://github.com/Drippinblood333/layman/releases)。也可以直接用本地源码。
 
@@ -39,18 +56,35 @@
 
 ## English
 
-Layman clarifies an idea in plain language, scopes the first task and provides a copyable prompt, acceptance checks and stop conditions. **On Claude Code and Gemini CLI it only recommends a model and reasoning effort. It cannot switch either setting in the host session.**
+Layman clarifies an idea in plain language, scopes the first task and provides a copyable prompt, acceptance checks and stop conditions. Tier mapping uses `heuristic-v1` (uncalibrated).
 
 | Entry point | Model and reasoning effort | Scope |
 | --- | --- | --- |
 | Claude Code plugin | Recommend only | User chooses |
 | Gemini CLI extension | Recommend only | User chooses |
+| [WorkBuddy skill package](../portable/workbuddy/README.md) | Recommend only | Cannot switch session settings |
 | Codex Plus `$layman-auto` | Auto-select | Separate child task |
-| API router `model="auto"` | Auto-select | Current API request |
+| API router `model="auto"` | Auto-select | Current API request, OpenAI by default |
+| DeepSeek API preset `LAYMAN_ROUTER_PRESET=deepseek` | Auto-select with `model="auto"` | Current API request, peak price estimates |
+| [ChatGPT App template](../portable/manual/chatgpt-app.md) | Manual mode | Paste and choose settings yourself |
+| [DeepSeek App template](../portable/manual/deepseek-app.md) | Manual mode | Toggle thinking yourself if available |
 
-### Installation and limits
+**Verification status (2027-01-02)**
 
-**Verification status (2027-01-02):** the Gemini CLI extension passed official `extensions validate` on a real Gemini CLI 0.71.1, was really installed and enabled, and the MCP `plan` tool ran successfully via the local source path; an in-session model call could not be completed because the test account's OAuth had expired and its API key free tier was unavailable (403), to be retested after re-authorization. The Claude Code plugin manifest was checked against the official documented structure but not yet installed in a real Claude Code. Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
+- The Gemini CLI extension passed `extensions validate` on Gemini CLI 0.71.1 and was installed and enabled. MCP `plan` ran from local source. The in-session model call remained unverified because the test account's OAuth had expired and the API key free tier was unavailable (403).
+- The Claude Code manifest was checked against the official docs. Installation is untested. The WorkBuddy package follows the [official skill specification](https://open.workbuddy.cn/en/docs/skill) and has not been installed or tested in real WorkBuddy.
+- Codex Plus has [child task execution results](PLUS_CALIBRATION_2026-10-09.md). API routing remains in Beta. The DeepSeek preset is mock-tested only. No live DeepSeek API call was made.
+- Both apps use [manual templates](../portable/manual/README.md). Layman does not run inside either app or switch any settings.
+
+### DeepSeek API preset
+
+Set `LAYMAN_ROUTER_PRESET=deepseek` for the router process and send requests to the router with `model="auto"`. An explicit config path or `LAYMAN_ROUTER_CONFIG` takes precedence. The router forwards the request's authorization header, so use the key for the selected upstream.
+
+The [preset](../services/layman-router/src/layman_router/deepseek_config.yaml) targets the [DeepSeek Responses API](https://api-docs.deepseek.com/api/create-response/). Under `heuristic-v1` (uncalibrated), fast and balanced both use `deepseek-flash` with effort `none` (thinking off) and `high`, respectively. Deep uses `deepseek-v4-pro` with `max`. Estimates always use [peak prices](https://api-docs.deepseek.com/quick_start/pricing). Off-peak rates are half as much.
+
+### Claude Code and Gemini CLI installation and limits
+
+Start at the root of a checkout containing `portable/`. MCP requires `uvx` on the host's PATH. No daemon is needed.
 
 **PyPI publication is pending.** Both manifests reserve `uvx --from layman-codex layman mcp-server` for publication. Do not use the bare package name yet. [GitHub Releases](https://github.com/Drippinblood333/layman/releases) is the current distribution channel for release installs. You can also use the source checkout directly.
 

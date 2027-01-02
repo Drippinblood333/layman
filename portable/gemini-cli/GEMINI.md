@@ -12,6 +12,8 @@ In Gemini CLI and Claude Code, Layman only recommends a model and reasoning effo
 4. 推荐一档并说明原因，注明会话不变。 / Use the recommendation from `plan` or estimate one tier from the defaults below. Explain why and say the session stays unchanged.
 5. 列出验收清单和停止条件。 / List tests or manual checks with expected results. Stop for unclear scope, new dependencies, broad refactors, destructive actions or conflicting evidence.
 
+档位映射采用未校准的启发式规则。 / Tier mapping uses heuristic-v1 (uncalibrated).
+
 | 档位 / Tier | 参考模型 / Model | 推理强度 / Effort |
 | --- | --- | --- |
 | fast | GPT-6 Luna | low |

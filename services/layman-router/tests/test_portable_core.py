@@ -12,6 +12,7 @@ CLAUDE = PORTABLE / "claude-code"
 GEMINI = PORTABLE / "gemini-cli"
 SKILL = PORTABLE / "skills/layman/SKILL.md"
 CLAUDE_SKILL = CLAUDE / "skills/layman/SKILL.md"
+WORKBUDDY_SKILL = PORTABLE / "workbuddy/layman/SKILL.md"
 PLUGIN = CLAUDE / ".claude-plugin/plugin.json"
 EXTENSION = GEMINI / "gemini-extension.json"
 
@@ -40,23 +41,45 @@ def test_portable_mcp_launches_existing_stdio_server(path):
     assert server["args"] == ["--from", "layman-codex", "layman", "mcp-server"]
 
 
-def test_portable_skill_frontmatter():
-    text = SKILL.read_text(encoding="utf-8")
+@pytest.mark.parametrize("path", [SKILL, WORKBUDDY_SKILL], ids=["skill", "workbuddy"])
+def test_portable_skill_frontmatter(path):
+    text = path.read_text(encoding="utf-8")
     assert text.startswith("---\n")
     header, separator, body = text[4:].partition("\n---\n")
     assert separator and body.strip()
     metadata = yaml.safe_load(header)
     assert metadata["name"] == "layman"
     assert metadata["description"].strip()
+    if path == WORKBUDDY_SKILL:
+        assert metadata["version"] == "1.0.0"
+        assert metadata["author"] == "Drippinblood333"
+        for field in ("display_name", "display_name_en", "description_zh", "description_en"):
+            assert metadata[field].strip()
+        for field in ("examples_zh", "examples_en"):
+            examples = metadata[field]
+            assert isinstance(examples, list) and 2 <= len(examples) <= 3
+            assert all(example.strip() for example in examples)
+
+
+@pytest.mark.parametrize("filename", ["README.md", "chatgpt-app.md", "deepseek-app.md"])
+def test_manual_mode(filename):
+    text = (PORTABLE / "manual" / filename).read_text(encoding="utf-8")
+    assert "手动模式" in text and "Manual mode" in text
+    if filename != "README.md":
+        assert text.count("```text\n") == 2
+        assert "heuristic-v1 (uncalibrated)" in text
 
 
 def test_claude_skill_matches_portable_skill():
     assert CLAUDE_SKILL.read_bytes() == SKILL.read_bytes()
 
 
-@pytest.mark.parametrize("path", [SKILL, GEMINI / "GEMINI.md"], ids=["skill", "gemini"])
+@pytest.mark.parametrize(
+    "path", [SKILL, GEMINI / "GEMINI.md", WORKBUDDY_SKILL], ids=["skill", "gemini", "workbuddy"]
+)
 def test_portable_recommendation_tiers(path):
     text = path.read_text(encoding="utf-8")
+    assert "heuristic-v1 (uncalibrated)" in text
     for row in (
         "| fast | GPT-6 Luna | low |",
         "| balanced | GPT-6.2 Sol | medium |",
